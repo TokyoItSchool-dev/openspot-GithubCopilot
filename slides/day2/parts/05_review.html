@@ -1,0 +1,91 @@
+<!-- 2-7 演習 Step 7：比べる（17:10–17:25）／2-8 まとめ（17:25–18:00） -->
+<section class="divider" id="s2-7-00" data-session="2-7" data-title="Step 7 比べる" data-phase="wrap" data-toc="扉：2-7 Step 7">
+  <div class="no">2-7</div>
+  <h1>Step 7　Day1 と Day2 を比べる</h1>
+  <p class="aim">ねらい：同じ課題の2つの成果物を比べ、仕様駆動で何が変わったかを自分の言葉で言える。</p>
+  <div class="facts"><span>15分</span><span>演習 15</span><span>成果物：比較表</span></div>
+  <aside class="notes">【時間】0.5分。扉は読み上げない。ねらいの1文だけ言う。</aside>
+</section>
+
+<section class="exercise-card" id="s2-7-01" data-kind="exercise" data-ac data-toc="演習：Step 7">
+  <div class="ex-head"><h2>演習 Step 7　2つの成果物を4つの観点で比べる</h2><span class="min">15分</span><span class="timer" data-min="15"></span></div>
+  <div class="ex-grid">
+    <table>
+      <tr><th>観点</th><th>Day1（feat/day1）</th><th>Day2（main）</th></tr>
+      <tr><td>テストの件数（<code>npm test</code>）</td><td></td><td></td></tr>
+      <tr><td>やり直し・Undo の回数</td><td></td><td></td></tr>
+      <tr><td>完成をどう判断したか</td><td></td><td></td></tr>
+      <tr><td>仕様変更が来たら直せるか</td><td></td><td></td></tr>
+    </table>
+    <div class="ex-side">
+      <div class="box"><h3>Day1 を見る</h3><code>git switch feat/day1</code> → <code>npm test</code></div>
+      <div class="box"><h3>材料</h3><code>vibe-log.md</code>・PR の履歴・<code>solution</code></div>
+    </div>
+  </div>
+  <div class="goal">ゴール：4つの観点すべてに、自分の言葉で1行ずつ書けている</div>
+  <aside class="notes">
+    【時間】15分。
+    【操作】feat/day1 で ac.test.js を動かすには、main から tests/ac.test.js を持ってくる（<code>git checkout main -- tests/ac.test.js</code>）。比べ終わったら <code>git restore --staged --worktree tests/ac.test.js</code> で戻す。Day1 の実装が今日の AC をいくつ満たしていたかが分かる。
+    【講師の動き】「仕様駆動のほうが遅かった」も正直に書いてよい。何に時間を使ったかを聞く。
+  </aside>
+</section>
+
+<section class="divider" id="s2-8-00" data-session="2-8" data-title="まとめ" data-phase="wrap" data-toc="扉：2-8 まとめ">
+  <div class="no">2-8</div>
+  <h1>まとめ</h1>
+  <p class="aim">ねらい：2日間の学びを、自分の現場でどう使うかの1文にできる。</p>
+  <div class="facts"><span>35分</span><span>振り返り 20 ／ まとめ 15</span></div>
+  <aside class="notes">【時間】0.5分。</aside>
+</section>
+
+<section id="s2-8-01" data-kind="lecture" data-toc="使い分け">
+  <h2>使い分け：試すならバイブ、残すなら仕様駆動</h2>
+  <table>
+    <tr><th>場面</th><th>向いているやり方</th></tr>
+    <tr><td>試作・使い捨てのスクリプト</td><td>バイブコーディング</td></tr>
+    <tr><td>長く使う・人に渡すコード</td><td>仕様駆動（AC＋テスト）</td></tr>
+    <tr><td>仕様がまだ固まらない</td><td>バイブで試す → 決まったら AC にする</td></tr>
+    <tr><td>チームで開発する</td><td>仕様駆動＋Ruleset＋CI</td></tr>
+  </table>
+  <aside class="notes">
+    【時間】5分。
+    【問いかけ】受講者の現場の作業を1つ挙げてもらい、どちらで進めるかを一緒に考える。
+  </aside>
+</section>
+
+<section id="s2-8-02" data-kind="lecture" data-toc="現場に持ち帰る">
+  <h2>現場に持ち帰る：まず3つのファイルから始める</h2>
+  <ul>
+    <li><code>.github/copilot-instructions.md</code>：プロジェクトのルール</li>
+    <li><code>AC.md</code>：作る前に決める完成の基準</li>
+    <li><code>.github/workflows/ci.yml</code>：テストを自動で実行する関門</li>
+    <li>会社のプランと規程を確かめてから使う</li>
+  </ul>
+  <aside class="notes">
+    【時間】5分。
+    【話すこと】全部を一度に入れなくてよい。CI と instructions だけでも効果がある。
+  </aside>
+</section>
+
+<section class="points" id="s2-8-03" data-kind="lecture" data-ac data-toc="ポイント：研修のまとめ">
+  <h2>2日間のポイント</h2>
+  <ul class="point-list">
+    <li>Copilot のチャットは、Ask で聞き、Agent で頼み、人間が確かめる</li>
+    <li>ハーネスと Ruleset・CI で、確かめる仕組みを作る</li>
+    <li class="fragment">AI に任せるほど、完成の基準（AC）を先に決める <span class="ac-tag">AC</span></li>
+  </ul>
+  <aside class="notes">
+    【時間】5分。最後の行を → で出して強調する。
+    【回収】Day1 冒頭の地図に戻り、G1〜G5 がすべて点いたことを確認する。
+  </aside>
+</section>
+
+<section class="divider" id="s2-9-00" data-session="2-9" data-title="おわりに" data-phase="wrap" data-footer="off" data-toc="おわりに">
+  <div class="no">END</div>
+  <h1>おつかれさまでした</h1>
+  <p class="aim">アンケートへのご協力をお願いします。</p>
+  <aside class="notes">
+    【時間】15分（質疑とアンケート）。
+    【操作】研修終了後、講師は Day2 用の API キーとワークスペースを削除する。Codespace の停止・削除の方法を伝える。
+  </aside>
+</section>

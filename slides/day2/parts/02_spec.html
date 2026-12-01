@@ -1,0 +1,116 @@
+<!-- 2-3 仕様駆動開発とは（14:10–14:40） -->
+<section class="divider" id="s2-3-00" data-session="2-3" data-title="仕様駆動開発とは" data-phase="spec" data-toc="扉：2-3 仕様駆動開発とは">
+  <div class="no">2-3</div>
+  <h1>仕様駆動開発とは</h1>
+  <p class="aim">ねらい：仕様駆動の成果物と順番を知り、人間が決めること・AI に任せることを分けられる。</p>
+  <div class="facts"><span>30分</span><span>講義 30</span><span>ゲート：G4</span></div>
+  <aside class="notes">【時間】0.5分。扉は読み上げない。ねらいの1文だけ言う。</aside>
+</section>
+
+<section id="s2-3-01" data-kind="lecture" data-ac data-gate="G4" data-toc="バイブとの違い">
+  <h2>違いは「完成の基準を、作る前に決めるか」</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>バイブコーディング（Day1）</h3>
+      <ul>
+        <li>頼む → 動きを見る → 直す</li>
+        <li>完成の基準は頭の中</li>
+        <li>確かめるのは人間の目</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>仕様駆動（Day2）</h3>
+      <ul>
+        <li>決める → テストにする → 作る</li>
+        <li>完成の基準は AC とテスト</li>
+        <li>確かめるのはテストと CI</li>
+      </ul>
+    </div>
+  </div>
+  <p class="lead fragment">AI に任せる範囲が広いほど、先に決めておく価値が上がる。</p>
+  <aside class="notes">
+    【時間】4分。
+    【回収】Day1 のログ「終了 = 開始のときどうなるべきか分からない」を例に、決めていないことは AI が勝手に決める、と話す。
+  </aside>
+</section>
+
+<section id="s2-3-02" data-kind="lecture" data-ac data-gate="G4" data-toc="仕様駆動の流れ">
+  <h2>PRD → AC → テスト → Tasks → 実装の順に、1つずつ確かめて進む</h2>
+  <pre class="mermaid-src">
+flowchart LR
+  A["PRD<br/>何を作るか"] --> B["AC<br/>完成の基準"]
+  B --> C["テスト<br/>RED"]
+  C --> D["Tasks<br/>作業の分解"]
+  D --> E["実装<br/>GREEN"]
+  style B fill:#fdf6e3,stroke:#b7791f,stroke-width:3px
+  style E fill:#0e7c86,color:#fff
+  </pre>
+  <p class="small">今日の Step 4 = PRD・AC、Step 5 = テスト、Step 6 = Tasks・実装。</p>
+  <aside class="notes">
+    【時間】5分。
+    【話すこと】各段の成果物はファイルとしてリポジトリに残る。次の段は前の段のファイルだけを入力にする。
+  </aside>
+</section>
+
+<section id="s2-3-03" data-kind="lecture" data-ac data-gate="G4" data-toc="成果物と役割分担">
+  <h2>決めるのは人間、書くのを手伝うのが AI</h2>
+  <table>
+    <tr><th>成果物</th><th>ファイル</th><th>人間</th><th>AI</th></tr>
+    <tr><td>PRD</td><td><code>PRD.md</code></td><td>目的と範囲を決める</td><td>抜けを指摘する</td></tr>
+    <tr><td>AC</td><td><code>AC.md</code></td><td>基準を決める</td><td>Given/When/Then に整える</td></tr>
+    <tr><td>テスト</td><td><code>tests/ac.test.js</code></td><td>AC と合うか確かめる</td><td>AC から書く</td></tr>
+    <tr><td>Tasks・実装</td><td><code>Tasks.md</code>・<code>logic.js</code></td><td>レビューする</td><td>分解して実装する</td></tr>
+  </table>
+  <aside class="notes">
+    【時間】5分。
+    【話すこと】テストを書かせるのも AI でよい。ただし AC とテストが合っているかを確かめるのは人間。
+  </aside>
+</section>
+
+<section id="s2-3-04" data-kind="lecture" data-ac data-toc="TDDとは">
+  <h2>TDD：先に失敗するテストを書き、テストを変えずに通す</h2>
+  <pre class="mermaid-src">
+flowchart LR
+  A["RED<br/>テストが落ちる"] --> B["GREEN<br/>実装して通す"]
+  B --> C["コミット"]
+  C --> A
+  style A fill:#fff5f5,stroke:#c92a2a,stroke-width:3px
+  style B fill:#ebfbee,stroke:#2b8a3e,stroke-width:3px
+  </pre>
+  <ul>
+    <li>テストが通らないとき、テストを書き換えて帳尻を合わせない</li>
+    <li>AI はテストを書き換えがち → ハーネスで禁止する</li>
+  </ul>
+  <aside class="notes">
+    【時間】5分。
+    【出典】課題リポジトリ day2-start:testing-conventions.md（RED → GREEN の原則）。
+    【伏線】Step 6 で使うプロンプトファイルに「テストは変更しない」を入れてある。
+  </aside>
+</section>
+
+<section id="s2-3-05" data-kind="lecture" data-toc="参考：Spec Kitとの対応">
+  <h2>参考：Spec Kit などのツールも、同じ考え方でできている</h2>
+  <table>
+    <tr><th>今日の成果物</th><th>Spec Kit の段階</th></tr>
+    <tr><td>PRD・AC</td><td>specify（何を作るか・受け入れ条件）</td></tr>
+    <tr><td>設計メモ（overview.md）</td><td>plan（どう作るか）</td></tr>
+    <tr><td>Tasks.md</td><td>tasks（作業の分解）</td></tr>
+    <tr><td>TDD で実装</td><td>implement</td></tr>
+  </table>
+  <p class="small">ツールの使い方より、「段階ごとにファイルを残し、人間が確かめる」ことが本質。</p>
+  <aside class="notes">
+    【時間】4分。
+    【話すこと】現場でツールを入れるかは自由。今日の手順はツールなしでも回る。
+    【要リハーサル】GitHub Spec Kit の当日時点のコマンド名・段階名を確認して表を合わせる。
+  </aside>
+</section>
+
+<section class="points" id="s2-3-06" data-kind="lecture" data-ac data-gate="G4" data-toc="ポイント：2-3 のまとめ">
+  <h2>2-3 のポイント</h2>
+  <ul class="point-list">
+    <li>完成の基準（AC）を、作る前に決める</li>
+    <li>AC → テスト → 実装の順に、ファイルで受け渡す</li>
+    <li class="fragment">AC とテストを確かめるのは人間 <span class="ac-tag">AC</span></li>
+  </ul>
+  <aside class="notes">【時間】1分。最後の行を → で出して強調する。休憩（14:40–14:50）を告げる。</aside>
+</section>

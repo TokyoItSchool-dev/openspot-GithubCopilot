@@ -1,0 +1,116 @@
+<!-- 1-4 注意点とハーネス・演習 Step 1（14:40–15:20） -->
+<section class="divider" id="s1-4-00" data-session="1-4" data-title="注意点とハーネス" data-phase="harness" data-toc="扉：1-4 注意点とハーネス">
+  <div class="no">1-4</div>
+  <h1>注意点とハーネス</h1>
+  <p class="aim">ねらい：AI に渡してよいもの・確かめるべきものを知り、プロジェクトのルールをハーネスに書ける。</p>
+  <div class="facts"><span>40分</span><span>講義 25 ／ 演習 15</span><span>成果物：copilot-instructions.md</span><span>ゲート：G2</span></div>
+  <aside class="notes">【時間】0.5分。扉は読み上げない。ねらいの1文だけ言う。</aside>
+</section>
+
+<section id="s1-4-01" data-kind="lecture" data-toc="注意点①データの扱い">
+  <h2>入力したコードがどう扱われるかは、プランと設定で決まる</h2>
+  <ul>
+    <li>Copilot の設定画面で、データ利用の設定を自分で確かめる</li>
+    <li>API キー経由（Claude）は、API の利用規約に従う</li>
+    <li>会社の業務で使うときは、会社が契約するプランと規程に従う</li>
+    <li>迷ったら「社外に出してよい情報か」で判断する</li>
+  </ul>
+  <aside class="notes">
+    【時間】5分。
+    【話すこと】規約は変わる。研修の説明より、最新の公式ページと会社の規程が優先。
+    【要リハーサル】研修直前に GitHub Copilot と Anthropic API のデータ取り扱いの最新記述を確認し、ページに反映する。
+  </aside>
+</section>
+
+<section id="s1-4-02" data-kind="lecture" data-toc="注意点②ライセンスと誤り">
+  <h2>生成されたコードの責任は、受け入れた人にある</h2>
+  <table>
+    <tr><th>リスク</th><th>起きること</th><th>対策</th></tr>
+    <tr><td>ライセンス</td><td>公開コードと一致する提案</td><td>一致する提案をブロックする設定</td></tr>
+    <tr><td>もっともらしい誤り</td><td>存在しない関数・パッケージ</td><td>実行とテストで確かめる</td></tr>
+    <tr><td>秘密情報</td><td>キー・パスワードが漏れる</td><td>チャットやファイルに書かない</td></tr>
+  </table>
+  <aside class="notes">
+    【時間】5分。
+    【話すこと】存在しないパッケージ名を提案され、それを悪用する攻撃もある。npm install を頼まれたら名前を確かめる。
+    【伏線】秘密情報は Day2 の Secrets・Push Protection で回収する。
+  </aside>
+</section>
+
+<section id="s1-4-03" data-kind="lecture" data-gate="G2" data-toc="プロンプトの4要素">
+  <h2>良いプロンプトは「目的・文脈・制約・完了条件」がそろっている</h2>
+  <div class="cols">
+    <div class="box ng">
+      <h3>悪い例</h3>
+      <p>「入力チェックを付けて」</p>
+    </div>
+    <div class="box">
+      <h3>良い例</h3>
+      <ul>
+        <li>目的：空の会議名の予約を防ぐ</li>
+        <li>文脈：<code>#file:logic.js</code> の validateReservation</li>
+        <li>制約：app.js は変えない</li>
+        <li>完了条件：<code>npm test</code> が通る</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    【時間】5分。
+    【話すこと】完了条件を書くと、AI は自分で確かめるところまでやる。書かないと「できました」で止まる。
+    【伏線】「完了条件」は明日の AC（受け入れ条件）につながる。
+  </aside>
+</section>
+
+<section id="s1-4-04" data-kind="lecture" data-gate="G2" data-toc="ハーネスとは">
+  <h2>ハーネス：毎回言わなくてよいことをファイルに書いておく</h2>
+  <table>
+    <tr><th>ファイル</th><th>効く範囲</th></tr>
+    <tr><td><code>.github/copilot-instructions.md</code></td><td>リポジトリのすべてのチャット</td></tr>
+    <tr><td><code>.github/instructions/*.instructions.md</code></td><td><code>applyTo</code> で指定したファイル</td></tr>
+    <tr><td><code>.github/prompts/*.prompt.md</code></td><td>呼び出したときだけ（定型の依頼）</td></tr>
+    <tr><td><code>AGENTS.md</code></td><td>Copilot を含む複数のツール</td></tr>
+  </table>
+  <aside class="notes">
+    【時間】5分。
+    【話すこと】今日は copilot-instructions.md だけ書く。prompt.md は明日の TDD で使う。
+    【要リハーサル】当日の VS Code で各ファイルが読み込まれることと、チャットの参照一覧に出ることを確認。
+  </aside>
+</section>
+
+<section id="s1-4-05" data-kind="lecture" data-gate="G2" data-toc="ハーネスを書くときの注意">
+  <h2>ハーネスは短く、具体的に、矛盾なく</h2>
+  <ul>
+    <li>長すぎると守られない：まず10行以内</li>
+    <li>「きれいに書く」ではなく、ファイル名・コマンド・禁止事項で書く</li>
+    <li>古い指示・矛盾する指示を残さない</li>
+    <li>秘密情報は書かない（リポジトリに残る）</li>
+    <li>チャットの参照一覧で、読み込まれたかを確かめる</li>
+  </ul>
+  <aside class="notes">
+    【時間】4分。
+    【話すこと】ハーネスもコードと同じくレビューの対象。
+  </aside>
+</section>
+
+<section class="exercise-card" id="s1-4-06" data-kind="exercise" data-gate="G2" data-toc="演習：Step 1">
+  <div class="ex-head"><h2>演習 Step 1　ハーネスを書く</h2><span class="min">15分</span><span class="timer" data-min="15"></span></div>
+  <div class="ex-grid">
+    <ol>
+      <li><code>.github/copilot-instructions.md</code> を作る（10行以内）</li>
+      <li>例：日本語で答える／<code>logic.js</code> は DOM に触れない／終わったら <code>npm test</code></li>
+      <li>新しいチャットで同じ質問をし、参照一覧にファイルが出るか確かめる</li>
+      <li>コミットする</li>
+    </ol>
+    <div class="ex-side">
+      <div class="box"><h3>使うもの</h3>チャット（Agent に下書きを頼んでもよい）</div>
+      <div class="box"><h3>開始時点</h3>Step 0 のコミット</div>
+      <div class="box ng"><h3>詰まったら</h3>講師の例をそのまま使う</div>
+    </div>
+  </div>
+  <div class="goal">ゴール：チャットの参照一覧に copilot-instructions.md が出る</div>
+  <aside class="notes">
+    【時間】15分。
+    【講師の動き】長すぎ・抽象的すぎる指示を見つけたら、具体的に直すよう促す。
+    【答え】講師の例（5〜8行）を別途用意する。未実装の3関数には触れない指示は入れない（Step 2 で実装するため）。
+  </aside>
+</section>

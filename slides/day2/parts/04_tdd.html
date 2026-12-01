@@ -1,0 +1,82 @@
+<!-- 2-6 演習 Step 6：Tasks と実装（15:50–17:10） -->
+<section class="divider" id="s2-6-00" data-session="2-6" data-title="Step 6 TDDで実装" data-phase="spec" data-toc="扉：2-6 Step 6">
+  <div class="no">2-6</div>
+  <h1>Step 6　Tasks に沿って実装する（GREEN）</h1>
+  <p class="aim">ねらい：Tasks を1つずつ AI に実装させ、テストと CI を通して main にマージできる。</p>
+  <div class="facts"><span>80分</span><span>説明 10 ／ 演習 70</span><span>成果物：マージされた PR</span><span>ゲート：G5</span></div>
+  <aside class="notes">【時間】0.5分。扉は読み上げない。ねらいの1文だけ言う。</aside>
+</section>
+
+<section id="s2-6-01" data-kind="lecture" data-ac data-gate="G5" data-toc="Tasksの書き方">
+  <h2>Tasks は「説明・関連 AC・詳細」の3つで1件</h2>
+  <div class="code-title">Tasks.md（抜粋）</div>
+<pre><code class="language-markdown" data-steps="|1-2|3|4-6">
+### Task-003-1: isOverlapping 関数の実装
+- **説明**: logic.js に isOverlapping を実装する
+- **関連AC**: AC-003-1, AC-003-2, AC-003-3, AC-003-4
+- **詳細**:
+  - roomId が異なる場合は false
+  - 開始 < 既存の終了 かつ 終了 > 既存の開始 なら重複
+</code></pre>
+  <p class="small">関連 AC が書けないタスクは、AC が足りないサイン。</p>
+  <aside class="notes">
+    【時間】4分。
+    【出典】課題リポジトリ day2-start:docs/tasks-template.md（書き方）、solution:Tasks.md（模範）。
+    【話すこと】Tasks は Agent に下書きさせ、人間が関連 AC を確かめる。
+  </aside>
+</section>
+
+<section id="s2-6-02" data-kind="lecture" data-gate="G5" data-toc="プロンプトファイル">
+  <h2>TDD の手順はプロンプトファイルにして、毎回同じ手順で頼む</h2>
+  <div class="code-title">.github/prompts/tdd.prompt.md（抜粋）</div>
+<pre><code class="language-markdown">
+指定された Task を TDD で実装する。
+1. Tasks.md に説明・関連AC・詳細があるか確かめる。無ければ実装せずに不足を伝える
+2. npm test を実行し、関連テストが落ちる（RED）ことを確かめる
+3. Task の詳細に沿って実装する
+4. npm test を実行し、すべて通る（GREEN）ことを確かめる
+禁止：tests/ の変更。必要なら理由を報告して止まる
+</code></pre>
+  <p class="small">チャットで <code>/tdd Task-003-1</code> のように呼び出す。</p>
+  <aside class="notes">
+    【時間】4分。
+    【回収】Day1 のハーネス（copilot-instructions.md）の続き。常に効くものは instructions、呼んだときだけ効くものは prompt。
+    【出典】AIDD-Basic の tdd-flow スキルを Copilot のプロンプトファイルに移したもの。
+    【要リハーサル】当日の VS Code で /tdd の呼び出し方と引数の渡し方を確認。
+  </aside>
+</section>
+
+<section class="exercise-card" id="s2-6-03" data-kind="exercise" data-ac data-gate="G5" data-toc="演習：Step 6">
+  <div class="ex-head"><h2>演習 Step 6　Tasks → 実装 → CI → マージ</h2><span class="min">70分</span><span class="timer" data-min="70"></span></div>
+  <div class="ex-grid">
+    <ol>
+      <li>Agent に <code>docs/tasks-template.md</code> の形で <code>Tasks.md</code> を作らせ、関連 AC を確かめてコミット</li>
+      <li><code>/tdd Task-001-1</code> のように1件ずつ実装させ、通ったらコミット</li>
+      <li>FR-001 → FR-003 → FR-002 の順に進める</li>
+      <li>ボードで画面の動きも確かめる</li>
+      <li>プッシュ → PR（feat/spec → main）の CI が通ったらマージする</li>
+    </ol>
+    <div class="ex-side">
+      <div class="box"><h3>必須</h3>FR-001（入力チェック）・FR-003（重複判定）</div>
+      <div class="box"><h3>時間があれば</h3>FR-002（稼働率）</div>
+      <div class="box ng"><h3>詰まったら</h3>テストを変えたくなったら手を止めて講師に相談</div>
+    </div>
+  </div>
+  <div class="goal">ゴール：CI が通った PR が main にマージされている</div>
+  <aside class="notes">
+    【時間】70分。途中で各自休憩を取ってよい。
+    【講師の動き】Agent が tests/ を変更していないかを差分で確かめさせる。1タスク＝1コミットを促す。
+    【答え】実装の模範は solution ブランチ（受講者も見てよい）。答え合わせは <code>git diff solution -- logic.js</code>。先に見ると演習にならないので、詰まったときと終わった後に見るよう伝える。
+    【失敗時】17:00 の時点で FR-003 が終わらなければ、FR-001 だけで PR をマージして Step 7 に進む。
+  </aside>
+</section>
+
+<section class="points" id="s2-6-04" data-kind="lecture" data-gate="G5" data-toc="ポイント：2-6 のまとめ">
+  <h2>2-6 のポイント</h2>
+  <ul class="point-list">
+    <li>Task は関連 AC とセットで、1件ずつ実装する</li>
+    <li>手順はプロンプトファイルにして、毎回同じに頼む</li>
+    <li class="fragment">「できました」ではなく、テストと CI の結果で完成を判断する</li>
+  </ul>
+  <aside class="notes">【時間】1分。最後の行を → で出して強調する。</aside>
+</section>

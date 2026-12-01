@@ -1,0 +1,172 @@
+<!-- 1-2 Copilot の全体像（13:15–13:50） -->
+<section class="divider" id="s1-2-00" data-session="1-2" data-title="Copilotの全体像" data-phase="copilot" data-toc="扉：1-2 Copilotの全体像">
+  <div class="no">1-2</div>
+  <h1>Copilot の全体像</h1>
+  <p class="aim">ねらい：チャットの Ask と Agent を使い分け、AI の変更を自分で確かめて受け入れられる。</p>
+  <div class="facts"><span>35分</span><span>講義 25 ／ デモ 10</span><span>ゲート：G1</span></div>
+  <aside class="notes">【時間】0.5分。扉は読み上げない。ねらいの1文だけ言う。</aside>
+</section>
+
+<section id="s1-2-01" data-kind="lecture" data-toc="Copilotでできること">
+  <h2>Copilot は「補完」と「チャット」の2つの入口がある</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>インライン補完</h3>
+      <ul>
+        <li>入力中に灰色の候補が出る</li>
+        <li>Tab で受け入れ、Esc で消す</li>
+        <li>意図はコメントと周りのコードからだけ伝わる</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>チャット（この研修の中心）</h3>
+      <ul>
+        <li>日本語で頼む・質問する</li>
+        <li>複数ファイルの編集やコマンド実行まで任せられる</li>
+        <li>何を渡し、何を確かめるかを人間が決める</li>
+      </ul>
+    </div>
+  </div>
+  <p class="lead fragment">この研修はチャットで進める。補完は「勝手に出てくるもの」として扱えば十分。</p>
+  <aside class="notes">
+    【時間】3分。
+    【話すこと】未経験者は補完を追わなくてよい。出てきたら Tab か Esc、とだけ覚える。
+  </aside>
+</section>
+
+<section id="s1-2-02" data-kind="demo" data-toc="デモ：インライン補完">
+  <h2>デモ：補完は Tab で受け入れ、Esc で消す</h2>
+  <div class="cols c64">
+    <div>
+      <ol class="demo-steps">
+        <li><code>logic.js</code> にコメントを1行書く</li>
+        <li>灰色の候補が出るのを待つ</li>
+        <li>Tab で受け入れる／Esc で消す</li>
+      </ol>
+      <div class="watch">見るところ：<strong>候補はコメントの書き方で変わる</strong></div>
+    </div>
+    <div>
+      <div class="code-title">logic.js（デモ用・あとで元に戻す）</div>
+<pre><code class="language-javascript">// 分を「1時間30分」の形の文字列にする
+</code></pre>
+    </div>
+  </div>
+  <aside class="notes">
+    【時間】3分。
+    【操作】講師の画面で実演。終わったら Ctrl+Z か git で元に戻す。
+    【失敗時】候補が出ない → ステータスバーの Copilot アイコンで有効か確認。
+  </aside>
+</section>
+
+<section id="s1-2-03" data-kind="lecture" data-gate="G1" data-toc="Ask と Agent">
+  <h2>Ask は「聞く」、Agent は「任せる」</h2>
+  <table>
+    <tr><th></th><th>Ask</th><th>Agent</th></tr>
+    <tr><td>ファイルの変更</td><td>しない</td><td>する（複数ファイル）</td></tr>
+    <tr><td>コマンド実行</td><td>しない</td><td>する（承認が要る）</td></tr>
+    <tr><td>向いている場面</td><td>説明・相談・調査</td><td>実装・修正・テスト実行</td></tr>
+    <tr><td>人間がやること</td><td>答えを鵜呑みにしない</td><td>差分と実行内容を確かめる</td></tr>
+  </table>
+  <aside class="notes">
+    【時間】4分。
+    【話すこと】迷ったら Ask で聞いてから Agent で頼む。Agent は便利だが、変更を受け入れるのは人間。
+    【要リハーサル】当日の VS Code でのモード名（Ask / Agent / Plan など）を確認し、表を合わせる。
+  </aside>
+</section>
+
+<section id="s1-2-04" data-kind="lecture" data-gate="G1" data-toc="文脈の渡し方">
+  <h2>答えの質は「何を渡したか」で決まる</h2>
+  <table>
+    <tr><th>渡し方</th><th>書き方</th><th>使う場面</th></tr>
+    <tr><td>ファイルを指定</td><td><code>#file:app.js</code></td><td>どこを見ればよいか分かっている</td></tr>
+    <tr><td>リポジトリ全体から探す</td><td><code>#codebase</code></td><td>どこにあるか分からない</td></tr>
+    <tr><td>選択範囲</td><td>コードを選択してから聞く</td><td>この数行について聞きたい</td></tr>
+    <tr><td>エラー</td><td>ターミナルの出力を貼る</td><td>失敗の原因を調べる</td></tr>
+  </table>
+  <p class="small">渡しすぎると遅く・高くなる。必要なものだけ渡す。</p>
+  <aside class="notes">
+    【時間】4分。
+    【話すこと】Step 0 で「文脈なし」と「文脈あり」を比べる。渡しすぎは費用（API キー）にも響く。
+  </aside>
+</section>
+
+<section id="s1-2-05" data-kind="lecture" data-gate="G1" data-toc="Agentの安全装置">
+  <h2>Agent の変更は、3つの場所で止めて確かめる</h2>
+  <pre class="mermaid-src">
+flowchart LR
+  A["頼む"] --> B{"コマンド<br/>承認"}
+  B -- 許可 --> C["差分を見る"]
+  C --> D{"Keep /<br/>Undo"}
+  D -- Keep --> E["コミット"]
+  D -- Undo --> A
+  style B fill:#fdf6e3,stroke:#b7791f,stroke-width:3px
+  style D fill:#fdf6e3,stroke:#b7791f,stroke-width:3px
+  style E fill:#0e7c86,color:#fff
+  </pre>
+  <ul>
+    <li>承認：実行するコマンドを読んでから許可する</li>
+    <li>Keep / Undo：差分を見て、残すか戻すかを決める</li>
+    <li>コミット：うまくいった時点を保存し、いつでも戻れるようにする</li>
+  </ul>
+  <aside class="notes">
+    【時間】4分。
+    【話すこと】未経験者が一番つまずくのは「戻し方が分からない」。コミットはセーブポイント。
+    【伏線】Step 2 で「こまめにコミット」をルールにする。
+  </aside>
+</section>
+
+<section id="s1-2-06" data-kind="demo" data-gate="G1" data-toc="デモ：Agentに頼む">
+  <h2>デモ：Agent に頼み、差分を見て受け入れる</h2>
+  <div class="cols c64">
+    <div>
+      <ol class="demo-steps">
+        <li>Agent に「会議室Dを追加して」と頼む</li>
+        <li>変更されたファイルと差分を見る</li>
+        <li>Keep → ボードを再読み込みして確かめる</li>
+        <li>ソース管理からコミットする</li>
+      </ol>
+      <div class="watch">見るところ：<strong>どのファイルが変わったか（config.js だけのはず）</strong></div>
+    </div>
+    <div>
+      <div class="code-title">config.js（期待する変更）</div>
+<pre><code class="language-javascript" data-mark="4">
+rooms: [
+  { id: 'room-a', name: '会議室A' },
+  …
+  { id: 'room-d', name: '会議室D' },
+],
+</code></pre>
+    </div>
+  </div>
+  <aside class="notes">
+    【時間】6分。
+    【操作】講師の Codespace で実演。終わったら git で元に戻す（受講者は Step 0 で同じことをする）。
+    【失敗時】config.js 以外も変えたら、それ自体を教材にする（「頼んでいないところまで変わる」）。
+  </aside>
+</section>
+
+<section id="s1-2-07" data-kind="lecture" data-toc="モデルと料金">
+  <h2>モデルは Claude を使う：料金は API キーに付く</h2>
+  <ul>
+    <li>チャット・Agent：研修用の Claude API キー（従量課金）</li>
+    <li>インライン補完：Copilot の契約の範囲</li>
+    <li>長い会話はそのたびに全部送られる → <strong>作業ごとに新しいチャット</strong></li>
+    <li>キーは画面共有・チャット・ファイルに出さない</li>
+  </ul>
+  <aside class="notes">
+    【時間】3分。
+    【話すこと】新しいチャットを始めるのは、費用だけでなく回答の精度のためでもある。
+    【伏線】キーの扱いは Day2 の Secrets・Push Protection で回収する。
+    【要リハーサル】BYOK のリクエストが Copilot Free のチャット回数に数えられないか確認。
+  </aside>
+</section>
+
+<section class="points" id="s1-2-08" data-kind="lecture" data-gate="G1" data-toc="ポイント：1-2 のまとめ">
+  <h2>1-2 のポイント</h2>
+  <ul class="point-list">
+    <li>迷ったら Ask で聞き、決まったら Agent で頼む</li>
+    <li>必要なファイルだけを文脈として渡す</li>
+    <li class="fragment">変更を受け入れるのは人間：承認・差分・コミット</li>
+  </ul>
+  <aside class="notes">【時間】1分。最後の行を → で出して強調する。</aside>
+</section>

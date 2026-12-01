@@ -1,0 +1,66 @@
+<!-- 2-1 オリエンテーション（13:00–13:10） -->
+<section class="cover" id="sD2-00" data-toc="表紙">
+  <img class="logo" src="../assets/img/logo.png" alt="東京ITスクール">
+  <p class="client">〇〇様向け カスタマイズ研修（2日間・各日 13:00〜18:00）</p>
+  <h1>GitHub Copilot 実践研修</h1>
+  <p class="subtitle">Day2：GitHub を整え、仕様駆動で解き直す</p>
+  <div class="orange-line"></div>
+  <p class="objective">【本日の目的】</p>
+  <ul class="check-list">
+    <li>Ruleset・Actions・Secrets で、main を守る仕組みを作れる</li>
+    <li>PRD → AC → テスト → Tasks → 実装（TDD）の順に開発できる</li>
+    <li>バイブコーディングとの違いを、自分の成果物で説明できる</li>
+  </ul>
+  <p class="meta">2026年12月17日　｜　環境：GitHub Codespaces ＋ GitHub Copilot（Claude API キー）</p>
+  <aside class="notes">
+    【時間】1分。
+    【話すこと】目的の3行を読み上げる。
+    【操作】朝のうちに Day2 用の API キーを渡し、モデルの管理で登録してもらう（Day1 のキーは削除済み）。
+  </aside>
+</section>
+
+<section id="s2-1-01" data-session="2-1" data-title="オリエンテーション" data-phase="intro" data-kind="lecture" data-ac data-toc="研修の地図">
+  <h2>今日は G4・G5：決めてから作り、CI で確かめる</h2>
+  <div class="gate-track" style="grid-template-columns: repeat(5, 1fr)">
+    <div class="g"><b>G1 頼める</b>Day1｜Step 0</div>
+    <div class="g"><b>G2 整える</b>Day1｜Step 1</div>
+    <div class="g"><b>G3 作る</b>Day1｜Step 2</div>
+    <div class="g on ac"><b>G4 決める</b>Step 4・5｜AC とテストを書く</div>
+    <div class="g on"><b>G5 通す</b>Step 3・6｜CI を通してマージ</div>
+  </div>
+  <div class="ac-thread">
+    <span class="ac-tag">課題</span>
+    <span class="step">会議室予約ボードに3機能を追加</span><span class="arrow">→</span>
+    <span class="step">Day1 バイブで解いた</span><span class="arrow">→</span>
+    <span class="step on">Day2 仕様駆動で解き直す</span>
+  </div>
+  <p class="small">昨日の問い「完成と言えるか？」に、今日は AC とテストで答える。</p>
+  <aside class="notes">
+    【時間】3分。
+    【回収】Day1 の振り返りで分類したログ（仕様・AC・テスト・完了条件が足りなかった）を1つずつ思い出してもらう。
+  </aside>
+</section>
+
+<section class="exercise-card" id="s2-1-02" data-kind="exercise" data-toc="演習：開始時点に戻す">
+  <div class="ex-head"><h2>準備　Day2 の開始時点から作業ブランチを作る</h2><span class="min">6分</span><span class="timer" data-min="6"></span></div>
+  <div class="ex-grid">
+    <ol>
+      <li>昨日の作業が GitHub にあるか確かめる：<code>git push -u origin feat/day1</code></li>
+      <li>Day2 の作業ブランチを作る：<code>git switch -c feat/day2 day2-start</code></li>
+      <li>増えたファイル（PRD.md・AC.md・.github/）をエクスプローラーで確かめる</li>
+      <li><code>npm test</code> で開始時点の結果（4 passed）を確かめる</li>
+    </ol>
+    <div class="ex-side">
+      <div class="box"><h3>開始時点に入っているもの</h3>PRD.md・AC.md・ハーネス（講師版）</div>
+      <div class="box"><h3>昨日の成果</h3><code>feat/day1</code> ブランチ（最後に比べる）</div>
+      <div class="box ng"><h3>注意</h3>main では作業しない（Day1 と同じ）</div>
+    </div>
+  </div>
+  <div class="goal">ゴール：feat/day2 にいて、feat/day1 が GitHub に残っている</div>
+  <aside class="notes">
+    【時間】6分。コマンドは講師が読み上げ、1行ずつ一緒に実行する。
+    【話すこと】昨日のコードは消さない。feat/day1 として残し、最後に比べる。
+    【要リハーサル】Fork に day2-start タグが入っているか。無ければ <code>git fetch upstream --tags</code>（upstream の設定が要る）。
+    【失敗時】受講者の Fork を講師が作り直すか、新しい Fork から Codespace を作る。
+  </aside>
+</section>

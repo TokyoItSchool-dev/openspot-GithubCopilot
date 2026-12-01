@@ -1,0 +1,88 @@
+<!-- 1-6 振り返り（17:20–18:00） -->
+<section class="divider" id="s1-6-00" data-session="1-6" data-title="振り返り" data-phase="wrap" data-toc="扉：1-6 振り返り">
+  <div class="no">1-6</div>
+  <h1>振り返り</h1>
+  <p class="aim">ねらい：困ったことログを分類し、「何があれば完成と言えたか」を自分の言葉で言える。</p>
+  <div class="facts"><span>40分</span><span>確認 10 ／ 分類 20 ／ まとめ 10</span><span>成果物：分類したログ</span></div>
+  <aside class="notes">【時間】0.5分。扉は読み上げない。ねらいの1文だけ言う。</aside>
+</section>
+
+<section id="s1-6-01" data-kind="demo" data-ac data-toc="テストで確かめる">
+  <h2>確かめる：その3機能、本当に完成していますか？</h2>
+  <div class="cols c64">
+    <div>
+      <ol class="demo-steps">
+        <li>ボードで3機能を一通り試す</li>
+        <li>ターミナルで <code>npm test</code> を実行する</li>
+        <li><code>Tests</code> 行の passed / failed / todo を読む</li>
+      </ol>
+      <div class="watch">見るところ：<strong>「動いた」と「テストが通る」は同じか</strong></div>
+    </div>
+    <div>
+      <div class="box">
+        <h3>問いかけ</h3>
+        <p>端点が接する予約（9:00–10:00 と 10:00–11:00）は、重複？</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">
+    【時間】10分。
+    【操作】受講者の画面で npm test を実行してもらう。
+    【答え】npm test は 4 passed のまま（時刻の変換と初期データだけ）。3機能は1件もテストされていない。「テストが通る」は完成の証拠にならない。
+    【問いかけ】端点の扱いを AI に任せた結果どうなったか。決めたのは誰か。
+    【伏線】AC-003-3（接する場合は重複ではない）。明日 AC として明文化する。
+  </aside>
+</section>
+
+<section id="s1-6-02" data-kind="exercise" data-ac data-toc="ログを分類する">
+  <h2>ログを4つに分けると、足りなかったものが見える</h2>
+  <table>
+    <tr><th>分類</th><th>例</th><th>足りなかったもの</th></tr>
+    <tr><td>意図とずれた</td><td>稼働率が小数で出た</td><td>仕様（PRD）</td></tr>
+    <tr><td>決めていなかった</td><td>終了 = 開始の扱い</td><td>受け入れ条件（AC）</td></tr>
+    <tr><td>別の場所が壊れた</td><td>入力チェックが消えた</td><td>テスト</td></tr>
+    <tr><td>完成か分からない</td><td>どこまでやればよいか</td><td>完了条件</td></tr>
+  </table>
+  <aside class="notes">
+    【時間】20分。
+    【操作】受講者の vibe-log.md を画面共有し、1行ずつ一緒に分類する。
+    【講師の動き】右列は最初は隠して、受講者に考えてもらってから見せてもよい。
+  </aside>
+</section>
+
+<section class="points" id="s1-6-03" data-kind="lecture" data-ac data-toc="ポイント：Day1 のまとめ">
+  <h2>Day1 のポイント</h2>
+  <ul class="point-list">
+    <li>チャットは Ask で聞き、Agent で頼み、人間が確かめる</li>
+    <li>ハーネスに書いたルールは、毎回のチャットに効く</li>
+    <li class="fragment">バイブコーディングに足りないのは「完成の基準」 <span class="ac-tag">AC</span></li>
+  </ul>
+  <aside class="notes">
+    【時間】5分。最後の行を → で出して強調する。
+    【回収】冒頭の地図の G4（AC とテストを書く）に戻る。
+  </aside>
+</section>
+
+<section id="s1-6-04" data-kind="lecture" data-toc="明日の予告">
+  <h2>明日：同じ課題を、仕様駆動で解き直す</h2>
+  <ul>
+    <li>今日の <code>feat/day1</code> は残したまま、<code>day2-start</code> から新しいブランチで始める</li>
+    <li>PRD → AC → テスト → Tasks → 実装（TDD）の順に進める</li>
+    <li>GitHub の Ruleset と Actions で、CI が通らないとマージできないようにする</li>
+  </ul>
+  <aside class="notes">
+    【時間】3分。
+    【話すこと】今日のログは消さずに残す。明日の最後に比べる。
+    【操作】vibe-log.md を含めて今日の作業をコミットし、<code>git push -u origin feat/day1</code> でプッシュしてもらう。
+  </aside>
+</section>
+
+<section class="divider" id="s1-7-00" data-session="1-7" data-title="おわりに" data-phase="wrap" data-footer="off" data-toc="おわりに">
+  <div class="no">Day1</div>
+  <h1>おつかれさまでした</h1>
+  <p class="aim">今日のコミットとログは、明日の比較の材料になります。</p>
+  <aside class="notes">
+    【時間】1分。
+    【操作】研修終了後、講師は Day1 用の API キーを削除する。Codespace の停止を受講者に伝える。
+  </aside>
+</section>
