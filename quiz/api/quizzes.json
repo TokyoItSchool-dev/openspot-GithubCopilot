@@ -1,0 +1,16 @@
+[
+  {
+    "id": "q1-3-1",
+    "session": "1-3",
+    "label": "クイズの正解を書く場所",
+    "question": "この見本のクイズは、どのファイルに正解を書くか。",
+    "choices": [
+      "スライドの原稿（parts/*.html）",
+      "course.json",
+      "quiz/api/quizzes.json",
+      "assets/js/quiz-config.js"
+    ],
+    "answer": 2,
+    "explanation": "正解と解説は quiz/api/quizzes.json にだけ書く。スライドの HTML には問題文と選択肢しか置かないので、ソースを見ても答えは分からない。"
+  }
+]

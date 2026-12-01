@@ -1,0 +1,82 @@
+<!-- 演習カード・デモ・クイズ・講師専用ページ（答え合わせ） -->
+<section class="exercise-card" id="s1-3-01" data-session="1-3" data-title="演習とデモの部品" data-phase="practice" data-kind="exercise" data-gate="G2" data-toc="演習：〇〇を作る">
+  <div class="ex-head"><h2>演習 1-3　〇〇を作る</h2><span class="min">15分</span><span class="timer" data-min="15"></span></div>
+  <div class="ex-grid">
+    <ol>
+      <li>手順1（何を開いて、何をするか）</li>
+      <li>手順2（<code>コマンド</code> や入力する文は code で書く）</li>
+      <li>手順3（できあがったものを<strong>人間が</strong>確かめる）</li>
+    </ol>
+    <div class="ex-side">
+      <div class="box"><h3>使うもの</h3><code>〇〇</code></div>
+      <div class="box"><h3>開始時点</h3><code>〇〇</code></div>
+      <div class="box ng"><h3>詰まったら</h3>合流する方法・模範の場所</div>
+    </div>
+  </div>
+  <div class="goal">ゴール：受講者が自分で「できた」と判断できる1文</div>
+  <aside class="notes">
+    【時間】15分。タイマーは T キーかクリック。
+    【講師の動き】巡回で拾う点。答えは先に言わない。
+    【答え】（講師のみ）模範解答の要点。受講者用 PDF・配布版にはノートが出ない。
+    【失敗時】うまくいかないときの代わりの進め方。
+  </aside>
+</section>
+
+<section id="s1-3-02" data-kind="demo" data-gate="G2" data-toc="デモ：〇〇を実行する">
+  <h2>デモ：〇〇を実行する</h2>
+  <div class="cols c64">
+    <div>
+      <ol class="demo-steps">
+        <li>操作1</li>
+        <li>操作2</li>
+        <li>結果を確かめる</li>
+      </ol>
+      <div class="watch">見るところ：<strong>受講者に注目してほしい点</strong></div>
+    </div>
+    <div>
+      <table>
+        <tr><th>項目</th><th>結果</th></tr>
+        <tr><td>A</td><td>OK</td></tr>
+        <tr><td>B</td><td style="color:#c92a2a;font-weight:700">NG</td></tr>
+      </table>
+      <p class="small">出力例（抜粋）</p>
+    </div>
+  </div>
+  <aside class="notes">
+    【時間】5分。
+    【操作】講師の画面で実行する手順。
+    【失敗時】止まったら出力例のファイルを見せる。
+  </aside>
+</section>
+
+<section class="quiz" id="s1-3-q1" data-kind="quiz" data-quiz="q1-3-1" data-toc="確認クイズ">
+  <h2>確認クイズ</h2>
+  <p class="q">この見本のクイズは、どのファイルに正解を書くか。</p>
+  <ol class="choices">
+    <li>スライドの原稿（parts/*.html）</li>
+    <li>course.json</li>
+    <li>quiz/api/quizzes.json</li>
+    <li>assets/js/quiz-config.js</li>
+  </ol>
+  <aside class="notes">
+    【時間】2分。
+    【答え】C（quiz/api/quizzes.json）。正解は HTML に書かない（ソースを見ても分からないようにする）。
+    【注意】回答の送信には回答サーバーが要る（quiz/README.md）。サーバーが無いと「接続できません」と出るだけで、ほかのページには影響しない。
+  </aside>
+</section>
+
+<section id="s1-3-03" data-handout="hide" data-kind="lecture" data-toc="答え合わせ（講師専用）">
+  <h2>答え合わせ（講師専用ページ）</h2>
+  <p><code>data-handout="hide"</code> を付けたページは、受講者用 PDF（<code>?handout</code>）と配布版（make_dist.py）から除かれます。</p>
+  <ul>
+    <li>演習の答え・仕込みの一覧など、研修中は講師画面でだけ見せたいもの</li>
+  </ul>
+  <aside class="notes">【時間】2分。演習の後にだけ見せる。</aside>
+</section>
+
+<section class="divider" id="s1-4-00" data-session="1-4" data-title="おわりに" data-phase="wrap" data-footer="off" data-toc="おわりに">
+  <div class="no">1-4</div>
+  <h1>おわりに</h1>
+  <p class="aim">持ち帰るもの・次の一歩を1文で。</p>
+  <aside class="notes">【時間】1分。</aside>
+</section>

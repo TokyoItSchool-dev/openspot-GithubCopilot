@@ -1,0 +1,11 @@
+# 生成物（build.py・make_dist.py・export_pdf.py が作る）
+slides/*/index.html
+!slides/quiz-admin/index.html
+slides/dist/
+slides/pdf/
+# クイズのローカル試作データ
+quiz/local-data.json
+__pycache__/
+quiz/infra/admin-key.local.txt
+quiz/infra/node_modules/
+quiz/infra/cdk.out/

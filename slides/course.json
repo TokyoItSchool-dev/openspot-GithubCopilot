@@ -1,0 +1,20 @@
+{
+  "title": "サンプル研修",
+  "subtitle": "研修スライドテンプレートの見本",
+  "client": "株式会社〇〇様向け カスタマイズ研修（1日間）",
+  "logo": "assets/img/logo.png",
+  "logoAlt": "東京ITスクール",
+  "decks": [
+    { "id": "day1", "title": "サンプル研修 Day1", "label": "Day1：部品の見本", "desc": "表紙・扉・講義・コード・図・演習・デモ・クイズ" }
+  ],
+  "status": {
+    "phases": [["intro", "導入"], ["basic", "基礎"], ["practice", "実践"], ["wrap", "まとめ"]],
+    "gates": ["G1", "G2", "G3"],
+    "mark": "AC"
+  },
+  "dist": {
+    "name": "サンプル研修_スライド",
+    "note": "受講者用の配布版です。講師ノートと講師専用ページは含まれません。"
+  },
+  "quiz": { "enabled": false }
+}

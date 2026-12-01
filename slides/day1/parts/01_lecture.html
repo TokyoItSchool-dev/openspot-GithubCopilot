@@ -1,0 +1,83 @@
+<!-- 扉・講義（2カラム・段階表示）・コード（行ハイライト）・図（Mermaid）・ポイント -->
+<section class="divider" id="s1-2-00" data-session="1-2" data-title="講義の部品" data-phase="basic" data-toc="扉：1-2 のねらい">
+  <div class="no">1-2</div>
+  <h1>講義ページの部品</h1>
+  <p class="aim">ねらい：扉には、このセッションで受講者ができるようになることを1文で書く。</p>
+  <div class="facts"><span>30分</span><span>講義 20 ／ 演習 10</span><span>成果物：〇〇</span><span>ゲート：G1</span></div>
+  <aside class="notes">【時間】0.5分。扉は読み上げない。ねらいの1文だけ言う。</aside>
+</section>
+
+<section id="s1-2-01" data-kind="lecture" data-ac data-gate="G1">
+  <h2>2カラムで対比する</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>左：比べるもの A</h3>
+      <ul>
+        <li>特徴1</li>
+        <li>特徴2</li>
+        <li>向いている場面</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>右：比べるもの B</h3>
+      <ul>
+        <li>特徴1</li>
+        <li>特徴2</li>
+        <li>向いている場面</li>
+      </ul>
+    </div>
+  </div>
+  <p class="lead fragment">→ キーで出る1行（<code>class="fragment"</code>）。結論は最後に出すと、受講者が先に考えられる。</p>
+  <aside class="notes">
+    【時間】3分。
+    【話すこと】左右の違いを3点で言う。最後の1行は → で出してから話す。
+    【つなぎ】次のページで実物を見せる。
+  </aside>
+</section>
+
+<section id="s1-2-02" data-kind="lecture" data-toc="コード：行ハイライトの段階表示">
+  <h2>コード：→ で注目する行を進める</h2>
+  <div class="code-title">src/sample.js</div>
+<pre><code class="language-javascript" data-line-numbers data-steps="|1-3|5-7|6">
+// 貸出の上限（例）
+const MAX = 3;
+const active = (loans) => loans.filter((l) => !l.returnedOn);
+
+export function canBorrow(loans) {
+  return active(loans).length < MAX;
+}
+</code></pre>
+  <p class="small"><code>data-steps="|1-3|5-7|6"</code>：最初は強調なし → 1〜3行目 → 5〜7行目 → 6行目、の順に → で進む。</p>
+  <aside class="notes">
+    【時間】3分。→ キーで行ハイライトが進む。
+    【出典】コードを抜粋したら、ここに「ブランチ:パス」を書く（例 main:src/sample.js）。教材のリポジトリを直したら抜粋も合わせる。
+  </aside>
+</section>
+
+<section id="s1-2-03" data-kind="lecture" data-gate="G1 G2">
+  <h2>図：Mermaid で書く</h2>
+  <pre class="mermaid-src">
+flowchart LR
+  A["学ぶ<br/>（1-2）"] --> B["使う<br/>（1-3）"]
+  B --> C{"できた?"}
+  C -- はい --> D["振り返る<br/>（1-4）"]
+  C -- いいえ --> A
+  style A fill:#fdf6e3,stroke:#b7791f,stroke-width:3px
+  style D fill:#0e7c86,color:#fff
+  </pre>
+  <aside class="notes">
+    【時間】2分。矢印を順にたどる。
+    【注意】ラベルの改行は &lt;br/&gt;。図はオフラインで描かれ、PDF にも出る。
+  </aside>
+</section>
+
+<section class="points" id="s1-2-04" data-kind="lecture" data-ac data-gate="G1" data-toc="ポイント：1-2 のまとめ">
+  <h2>この工程のポイント</h2>
+  <ul class="point-list">
+    <li>覚えてほしいこと1</li>
+    <li>覚えてほしいこと2</li>
+    <li class="fragment">最後に強調すること <span class="ac-tag">AC</span></li>
+  </ul>
+  <p class="small">ポイントは3〜4行まで。セッションの最後に置く。</p>
+  <aside class="notes">【時間】1分。最後の行を → で出して強調する。</aside>
+</section>

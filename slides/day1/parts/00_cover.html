@@ -1,0 +1,41 @@
+<!-- 表紙・研修の地図。section 1つ＝1ページ。id は s<日>-<セッション>-<連番>（目次の番号と設計書の ID にそろえる） -->
+<section class="cover" id="sD1-00" data-toc="表紙">
+  <img class="logo" src="../assets/img/logo.png" alt="東京ITスクール">
+  <p class="client">株式会社〇〇様向け カスタマイズ研修（1日間）</p>
+  <h1>サンプル研修</h1>
+  <p class="subtitle">研修スライドテンプレートの見本</p>
+  <div class="orange-line"></div>
+  <p class="objective">【本研修の目的】</p>
+  <ul class="check-list">
+    <li>目的の1行目（受講後にできるようになること）</li>
+    <li>目的の2行目</li>
+    <li>目的の3行目</li>
+  </ul>
+  <p class="meta">2026年〇月　｜　環境：〇〇</p>
+  <aside class="notes">
+    【時間】1分。
+    【話すこと】研修タイトルと位置づけだけ。目的の3行を読み上げる。
+    【操作】S キーで講師ビュー（別ウィンドウ）。画面共有はメインウィンドウだけを共有する。
+  </aside>
+</section>
+
+<section id="s1-1-01" data-session="1-1" data-title="オリエンテーション" data-phase="intro" data-kind="lecture" data-toc="研修の地図">
+  <h2>研修の地図：何を作り、どこで確かめるか</h2>
+  <div class="gate-track" style="grid-template-columns: repeat(3, 1fr)">
+    <div class="g on ac"><b>G1 理解</b>1-2｜用語を自分の言葉で説明できる</div>
+    <div class="g on"><b>G2 実践</b>1-3｜演習の成果物ができている</div>
+    <div class="g"><b>G3 振り返り</b>1-4｜学びを1行で言える</div>
+  </div>
+  <div class="ac-thread">
+    <span class="ac-tag">糸</span>
+    <span class="step">1-2 学ぶ</span><span class="arrow">→</span>
+    <span class="step">1-3 使う</span><span class="arrow">→</span>
+    <span class="step on">1-4 振り返る</span>
+  </div>
+  <p class="small">ページ上部のステータスに、いまの<strong>工程</strong>・<strong>目印（AC）</strong>・<strong>ゲート</strong>が表示されます。中身は <code>course.json</code> の <code>status</code> で研修ごとに決めます。</p>
+  <aside class="notes">
+    【時間】2分。
+    【話すこと】この1枚を研修中に何度も戻って見る「地図」と宣言する。
+    【問いかけ】「いちばん不安な工程はどれか」をチャットに一言。
+  </aside>
+</section>
