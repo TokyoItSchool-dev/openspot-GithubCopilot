@@ -1,0 +1,157 @@
+<!-- 2-2 GitHub の設定・演習 Step 3（13:10–14:10） -->
+<section class="divider" id="s2-2-00" data-session="2-2" data-title="Step 3 GitHubを整える" data-phase="spec" data-toc="扉：2-2 Step 3">
+  <div class="no">2-2</div>
+  <h1>Step 3　GitHub を整える</h1>
+  <p class="aim">ねらい：テストが通らない変更は main に入らない仕組みを、Actions と Ruleset で作れる。</p>
+  <div class="facts"><span>60分</span><span>講義 20 ／ 演習 40</span><span>成果物：CI ワークフロー・Ruleset</span><span>ゲート：G5</span></div>
+  <aside class="notes">【時間】0.5分。扉は読み上げない。ねらいの1文だけ言う。</aside>
+</section>
+
+<section id="s2-2-01" data-kind="lecture" data-gate="G5" data-toc="ブランチとPRの流れ">
+  <h2>main には直接入れず、ブランチ → PR → CI → マージの順で入れる</h2>
+  <pre class="mermaid-src">
+flowchart LR
+  A["ブランチを<br/>作る"] --> B["コミット<br/>プッシュ"]
+  B --> C["PR を<br/>作る"]
+  C --> D{"CI<br/>テスト"}
+  D -- 通る --> E["main に<br/>マージ"]
+  D -- 落ちる --> B
+  style D fill:#fdf6e3,stroke:#b7791f,stroke-width:3px
+  style E fill:#0e7c86,color:#fff
+  </pre>
+  <p class="small">AI が書いたコードも、人間が書いたコードも、同じ関門を通す。</p>
+  <aside class="notes">
+    【時間】3分。
+    【話すこと】AI が速く書くほど、機械で止める関門が要る。今日はこの関門を自分で作る。
+  </aside>
+</section>
+
+<section id="s2-2-02" data-kind="lecture" data-gate="G5" data-toc="Actions：CIを書く">
+  <h2>Actions：PR のたびに <code>npm test</code> を自動で実行する</h2>
+  <div class="code-title">.github/workflows/ci.yml</div>
+<pre><code class="language-yaml" data-line-numbers data-steps="|3-5|9-14">
+name: CI
+
+on:
+  pull_request:
+  push: { branches: [main] }
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm test
+</code></pre>
+  <aside class="notes">
+    【時間】5分。→ キーで「いつ動くか」→「何をするか」の順に見せる。
+    【話すこと】演習では Copilot に書かせて、この形になっているかを人間が確かめる。
+    【要リハーサル】actions/checkout・setup-node の最新メジャー版を確認して合わせる。
+  </aside>
+</section>
+
+<section id="s2-2-03" data-kind="lecture" data-gate="G5" data-toc="Ruleset：mainを守る">
+  <h2>Ruleset：main への直接の変更を禁止し、CI の成功を条件にする</h2>
+  <table>
+    <tr><th>ルール</th><th>防ぐこと</th></tr>
+    <tr><td>Restrict deletions</td><td>main の削除</td></tr>
+    <tr><td>Block force pushes</td><td>強制プッシュによる履歴の書き換え</td></tr>
+    <tr><td>Require a pull request before merging</td><td>main への直接プッシュ</td></tr>
+    <tr><td>Require status checks to pass</td><td>テストが落ちたままのマージ</td></tr>
+  </table>
+  <p class="small">1人で使うので、承認の必要数は 0 にする（自分の PR は自分で承認できない）。</p>
+  <aside class="notes">
+    【時間】5分。
+    【話すこと】Free アカウントでは公開リポジトリでのみ Ruleset が効く。研修の Fork は公開にしている。
+    【注意】Status checks の候補に CI が出るのは、ワークフローが一度動いた後。だから Actions を先に作る。
+    【要リハーサル】Settings → Rules → Rulesets の画面と項目名を当日の UI で確認。
+  </aside>
+</section>
+
+<section id="s2-2-04" data-kind="lecture" data-toc="Secretsとプッシュ保護">
+  <h2>秘密情報は Secrets に置き、コードには書かない</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>置き場所</h3>
+      <ul>
+        <li>Actions：Settings → Secrets and variables</li>
+        <li>Codespaces：自分の Codespaces の Secrets</li>
+        <li>ワークフローからは <code>${{ secrets.名前 }}</code></li>
+      </ul>
+    </div>
+    <div class="box ng">
+      <h3>うっかり書いたら</h3>
+      <ul>
+        <li>Push Protection がプッシュを止める</li>
+        <li>止まらなくても、キーはすぐ無効化する</li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">
+    【時間】4分。
+    【回収】Day1 の「キーは画面共有・チャット・ファイルに出さない」を回収する。
+    【話すこと】Variables は秘密でない設定値、Secrets は秘密の値。
+  </aside>
+</section>
+
+<section id="s2-2-05" data-kind="demo" data-handout="hide" data-toc="デモ：Push Protection">
+  <h2>デモ：キーを含むコミットは、プッシュの時点で止まる</h2>
+  <div class="cols c64">
+    <div>
+      <ol class="demo-steps">
+        <li>講師のリポジトリで、無効化済みのキーをファイルに書く</li>
+        <li>コミットしてプッシュする</li>
+        <li>拒否のメッセージを読む</li>
+        <li>コミットを取り消す</li>
+      </ol>
+      <div class="watch">見るところ：<strong>どのファイルの何行目が検出されたか</strong></div>
+    </div>
+    <div>
+      <div class="box ng"><h3>使わないもの</h3>受講者に配った有効なキー</div>
+    </div>
+  </div>
+  <aside class="notes">
+    【時間】3分。
+    【操作】講師用の公開リポジトリで実施。受講者の環境ではやらない。
+    【要リハーサル】無効化済みの Anthropic キーで Push Protection が反応するか。反応しなければスクリーンショットで説明する。
+  </aside>
+</section>
+
+<section class="exercise-card" id="s2-2-06" data-kind="exercise" data-gate="G5" data-toc="演習：Step 3">
+  <div class="ex-head"><h2>演習 Step 3　CI と Ruleset で main を守る</h2><span class="min">40分</span><span class="timer" data-min="40"></span></div>
+  <div class="ex-grid">
+    <ol>
+      <li><code>feat/day2</code> で Agent に「PR と main への push で npm test を実行する CI を作って」と頼む</li>
+      <li>前のページの形と比べて確かめ、コミットしてプッシュする</li>
+      <li>PR（feat/day2 → main）を作り、CI が動いて通ったらマージする</li>
+      <li>Ruleset を作る（4つのルール、Status checks に CI を指定）</li>
+      <li>main に直接プッシュしてみて、拒否されることを確かめる</li>
+    </ol>
+    <div class="ex-side">
+      <div class="box"><h3>使うもの</h3>チャット（Agent）、GitHub の Settings</div>
+      <div class="box"><h3>開始時点</h3><code>feat/day2</code>（day2-start から作成済み）</div>
+      <div class="box ng"><h3>詰まったら</h3>講師の ci.yml を写す</div>
+    </div>
+  </div>
+  <div class="goal">ゴール：main への直接プッシュが拒否され、PR には CI の結果が表示される</div>
+  <aside class="notes">
+    【時間】40分。
+    【講師の動き】Agent が Node のバージョンや npm install を勝手に変えていないかを一緒に見る。
+    【話すこと】このマージで、Day2 の教材（PRD・AC・ハーネス）と CI が main に入る。PR の作成先が自分の Fork の main になっているか確かめる（Fork 元に向けない）。
+    【答え】ci.yml は前のページの形（solution ブランチにもある）。Ruleset の対象は Default branch。
+    【失敗時】Status checks の候補に CI が出ない → 一度 PR で CI を動かしてから設定する。
+  </aside>
+</section>
+
+<section class="points" id="s2-2-07" data-kind="lecture" data-gate="G5" data-toc="ポイント：2-2 のまとめ">
+  <h2>2-2 のポイント</h2>
+  <ul class="point-list">
+    <li>Actions：PR のたびにテストを自動で実行する</li>
+    <li>Ruleset：直接プッシュ・強制プッシュを止め、CI の成功を条件にする</li>
+    <li class="fragment">関門は人間の注意ではなく、仕組みで作る</li>
+  </ul>
+  <aside class="notes">【時間】1分。最後の行を → で出して強調する。</aside>
+</section>

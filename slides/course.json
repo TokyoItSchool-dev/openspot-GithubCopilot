@@ -1,19 +1,20 @@
 {
-  "title": "サンプル研修",
-  "subtitle": "研修スライドテンプレートの見本",
-  "client": "株式会社〇〇様向け カスタマイズ研修（1日間）",
+  "title": "GitHub Copilot 実践研修",
+  "subtitle": "バイブコーディングから仕様駆動開発へ",
+  "client": "〇〇様向け カスタマイズ研修（2日間・各日 13:00〜18:00）",
   "logo": "assets/img/logo.png",
   "logoAlt": "東京ITスクール",
   "decks": [
-    { "id": "day1", "title": "サンプル研修 Day1", "label": "Day1：部品の見本", "desc": "表紙・扉・講義・コード・図・演習・デモ・クイズ" }
+    { "id": "day1", "title": "GitHub Copilot 実践研修 Day1", "label": "Day1：Copilotを知り、バイブコーディングで解く", "desc": "チャットの使い方・注意点・ハーネス・演習 Step 0〜2" },
+    { "id": "day2", "title": "GitHub Copilot 実践研修 Day2", "label": "Day2：GitHubを整え、仕様駆動で解き直す", "desc": "Ruleset・Actions・Secrets・PRD→AC→テスト→Tasks→TDD・演習 Step 3〜7" }
   ],
   "status": {
-    "phases": [["intro", "導入"], ["basic", "基礎"], ["practice", "実践"], ["wrap", "まとめ"]],
-    "gates": ["G1", "G2", "G3"],
+    "phases": [["intro", "導入"], ["copilot", "Copilotを知る"], ["harness", "注意点とハーネス"], ["vibe", "バイブコーディング"], ["spec", "仕様駆動"], ["wrap", "振り返り"]],
+    "gates": ["G1", "G2", "G3", "G4", "G5"],
     "mark": "AC"
   },
   "dist": {
-    "name": "サンプル研修_スライド",
+    "name": "GitHubCopilot実践研修_スライド",
     "note": "受講者用の配布版です。講師ノートと講師専用ページは含まれません。"
   },
   "quiz": { "enabled": false }

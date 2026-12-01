@@ -1,0 +1,76 @@
+<!-- 1-1 オリエンテーション（13:00–13:15） -->
+<section class="cover" id="sD1-00" data-toc="表紙">
+  <img class="logo" src="../assets/img/logo.png" alt="東京ITスクール">
+  <p class="client">〇〇様向け カスタマイズ研修（2日間・各日 13:00〜18:00）</p>
+  <h1>GitHub Copilot 実践研修</h1>
+  <p class="subtitle">Day1：Copilotを知り、バイブコーディングで解く</p>
+  <div class="orange-line"></div>
+  <p class="objective">【本研修の目的】</p>
+  <ul class="check-list">
+    <li>Copilot のチャットで、開発作業を頼んで確かめられる</li>
+    <li>注意点（学習・ライセンス・秘密情報）とハーネスの作り方を知る</li>
+    <li>バイブコーディングと仕様駆動開発の違いを、同じ課題で体験する</li>
+  </ul>
+  <p class="meta">2026年12月16日・17日　｜　環境：GitHub Codespaces ＋ GitHub Copilot（Claude API キー）</p>
+  <aside class="notes">
+    【時間】1分。
+    【話すこと】研修タイトルと位置づけだけ。目的の3行を読み上げる。
+    【操作】S キーで講師ビュー（別ウィンドウ）。画面共有はメインウィンドウだけを共有する。
+  </aside>
+</section>
+
+<section id="s1-1-01" data-session="1-1" data-title="オリエンテーション" data-phase="intro" data-kind="lecture" data-toc="研修の地図">
+  <h2>2日間で、同じ課題を2つのやり方で解く</h2>
+  <div class="gate-track" style="grid-template-columns: repeat(5, 1fr)">
+    <div class="g on"><b>G1 頼める</b>Step 0｜チャットで頼み、差分を確かめる</div>
+    <div class="g on"><b>G2 整える</b>Step 1｜ハーネスを書く</div>
+    <div class="g on"><b>G3 作る</b>Step 2｜バイブで3機能を実装</div>
+    <div class="g ac"><b>G4 決める</b>Day2｜AC とテストを書く</div>
+    <div class="g"><b>G5 通す</b>Day2｜CI を通してマージ</div>
+  </div>
+  <div class="ac-thread">
+    <span class="ac-tag">課題</span>
+    <span class="step">会議室予約ボードに3機能を追加</span><span class="arrow">→</span>
+    <span class="step">Day1 バイブで解く</span><span class="arrow">→</span>
+    <span class="step on">Day2 仕様駆動で解き直す</span>
+  </div>
+  <p class="small">今日は G1〜G3。G4・G5 は明日。</p>
+  <aside class="notes">
+    【時間】3分。
+    【話すこと】この1枚を2日間の「地図」として何度も戻る。演習は1つだけ。同じ課題を今日はバイブ、明日は仕様駆動で解き、違いを比べる。
+    【伏線】今日の終わりに「完成と言えるか？」を問う。明日 G4（AC）で回収する。
+  </aside>
+</section>
+
+<section id="s1-1-02" data-kind="lecture" data-toc="今日の流れ">
+  <h2>今日の流れ：講義は短く、手を動かす時間を長く</h2>
+  <table>
+    <tr><th>時間</th><th>内容</th><th>演習</th></tr>
+    <tr><td>13:15–13:50</td><td>Copilot の全体像（チャット中心）</td><td>—</td></tr>
+    <tr><td>13:50–14:30</td><td>ボードを知る</td><td>Step 0</td></tr>
+    <tr><td>14:40–15:20</td><td>注意点とハーネス</td><td>Step 1</td></tr>
+    <tr><td>15:20–17:20</td><td>バイブコーディングで3機能を実装</td><td>Step 2</td></tr>
+  </table>
+  <p class="small">17:20–18:00 振り返り。休憩 14:30–14:40 ほか、演習中は各自で取る。</p>
+  <aside class="notes">
+    【時間】2分。
+    【話すこと】講義は合計1時間程度。残りは演習。質問はいつでもチャットか口頭で。
+  </aside>
+</section>
+
+<section id="s1-1-03" data-kind="exercise" data-toc="環境の確認">
+  <h2>環境の確認：4つそろえば準備完了</h2>
+  <ul class="check-list">
+    <li>Codespace が起動し、VS Code が開いている</li>
+    <li>Copilot のチャット欄が開き、Claude のモデルを選べる</li>
+    <li>ターミナルで <code>python3 -m http.server 3000</code> → ボードが表示される</li>
+    <li>別のターミナルで <code>npm test</code> → <code>Tests</code> 行が出る</li>
+  </ul>
+  <aside class="notes">
+    【時間】7分。
+    【操作】講師も同じ手順を画面共有で見せる。ポート 3000 の通知 →［ブラウザで開く］。
+    【講師の動き】API キーの登録（モデルの管理）は朝のうちに済んでいるか確認。キーをチャットや画面共有に出さない。
+    【失敗時】Codespace が起動しない → 講師のリポジトリから作り直す。モデルが出ない → キーの再登録。
+    【要リハーサル】ブラウザ版 Codespaces で BYOK のモデル追加ができるか。できなければデスクトップ版 VS Code から接続する手順に切り替える。
+  </aside>
+</section>

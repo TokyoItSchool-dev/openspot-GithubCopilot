@@ -1,0 +1,104 @@
+<!-- 2-4 演習 Step 4：PRD と AC（14:50–15:20）／2-5 演習 Step 5：テスト（15:20–15:50） -->
+<section class="divider" id="s2-4-00" data-session="2-4" data-title="Step 4 ACを決める" data-phase="spec" data-toc="扉：2-4 Step 4">
+  <div class="no">2-4</div>
+  <h1>Step 4　PRD を読み、AC を決める</h1>
+  <p class="aim">ねらい：PRD から完成の基準（AC）を Given/When/Then で書き、抜けを自分で埋められる。</p>
+  <div class="facts"><span>30分</span><span>説明 5 ／ 演習 25</span><span>成果物：AC.md</span><span>ゲート：G4</span></div>
+  <aside class="notes">【時間】0.5分。扉は読み上げない。ねらいの1文だけ言う。</aside>
+</section>
+
+<section id="s2-4-01" data-kind="lecture" data-ac data-gate="G4" data-toc="ACの書き方">
+  <h2>AC は Given / When / Then で、1つの振る舞いを1つ書く</h2>
+  <div class="code-title">AC.md（抜粋）</div>
+<pre><code class="language-markdown" data-steps="|1|2|3|4">
+### AC-003-3: 終了と開始が接する場合（重複なし）
+- **Given**: 会議室Aで 9:00-10:00 の予約が既にある
+- **When**: 会議室Aで 10:00-11:00 の予約を追加する
+- **Then**: 予約が追加される（重複とみなさない）
+</code></pre>
+  <ul>
+    <li>Then は画面の文言・数値まで具体的に書く</li>
+    <li>ID（AC-003-3）でテスト・Tasks とつなぐ</li>
+  </ul>
+  <aside class="notes">
+    【時間】4分。
+    【回収】Day1 の「端点が接する予約は重複？」の問いの答えがこの AC。
+    【出典】課題リポジトリ day2-start:AC.md。
+  </aside>
+</section>
+
+<section class="exercise-card" id="s2-4-02" data-kind="exercise" data-ac data-gate="G4" data-toc="演習：Step 4">
+  <div class="ex-head"><h2>演習 Step 4　AC の抜けを埋める</h2><span class="min">25分</span><span class="timer" data-min="25"></span></div>
+  <div class="ex-grid">
+    <ol>
+      <li>最新の main から作業ブランチを作る：<code>git switch main</code> → <code>git pull</code> → <code>git switch -c feat/spec</code></li>
+      <li><code>PRD.md</code> と <code>AC.md</code> を読み、Ask：「AC に抜けている場合はある？」と聞く</li>
+      <li>採用する AC を<strong>自分で決めて</strong> <code>AC.md</code> に足す（2件以上）</li>
+      <li>Day1 の <code>vibe-log.md</code> と見比べ、決めていなかったことが AC になったか確かめる</li>
+      <li>コミットする</li>
+    </ol>
+    <div class="ex-side">
+      <div class="box"><h3>ヒント</h3>開始 = 終了／営業時間外／存在しない会議室</div>
+      <div class="box"><h3>開始時点</h3>Step 3 の後の main → <code>feat/spec</code></div>
+      <div class="box ng"><h3>詰まったら</h3>模範を見る：<code>git show solution:AC.md</code></div>
+    </div>
+  </div>
+  <div class="goal">ゴール：AC.md に自分で決めた AC が2件以上増え、feat/spec にコミットされている</div>
+  <aside class="notes">
+    【時間】25分。
+    【講師の動き】AI の候補をそのまま全部採用していないか。「なぜそれを採用した？」と聞く。
+    【答え】模範（solution:AC.md）：AC-001-4 開始 = 終了は「終了時刻は開始時刻より後にしてください」／AC-001-5 営業時間外は「営業時間内（09:00〜18:00）で予約してください」／AC-001-6 存在しない会議室は「会議室を選択してください」。文言まで決めることが大事。
+  </aside>
+</section>
+
+<section class="divider" id="s2-5-00" data-session="2-5" data-title="Step 5 テストを書く" data-phase="spec" data-toc="扉：2-5 Step 5">
+  <div class="no">2-5</div>
+  <h1>Step 5　AC からテストを書く（RED）</h1>
+  <p class="aim">ねらい：AC 1件に対応するテストを用意し、実装前に落ちることを確かめられる。</p>
+  <div class="facts"><span>30分</span><span>説明 5 ／ 演習 25</span><span>成果物：tests/ac.test.js</span><span>ゲート：G4</span></div>
+  <aside class="notes">【時間】0.5分。扉は読み上げない。ねらいの1文だけ言う。</aside>
+</section>
+
+<section id="s2-5-01" data-kind="lecture" data-ac data-gate="G4" data-toc="ACからテストへ">
+  <h2>AC の ID と describe をそろえると、対応が一目で分かる</h2>
+  <div class="code-title">tests/ac.test.js（抜粋）</div>
+<pre><code class="language-javascript" data-line-numbers data-steps="|1|2-6">
+describe('AC-003-3: 終了と開始が接する場合（重複なし）', () => {
+  it('重複とみなされない', () => {
+    const a = { roomId: 'room-a', start: '09:00', end: '10:00' };
+    const b = { roomId: 'room-a', start: '10:00', end: '11:00' };
+    expect(isOverlapping(a, b)).toBe(false);
+  });
+});
+</code></pre>
+  <p class="small">テストは <code>logic.js</code>（画面に触れない部分）を対象にする。画面の確認はボードで行う。</p>
+  <aside class="notes">
+    【時間】4分。
+    【話すこと】テストが確かめる範囲と、画面で確かめる範囲を分けておく。AC の Then が画面の話なら、テストではどこまで見られるかを考える。
+    【出典】課題リポジトリ solution:tests/ac.test.js（模範）。
+  </aside>
+</section>
+
+<section class="exercise-card" id="s2-5-02" data-kind="exercise" data-ac data-gate="G4" data-toc="演習：Step 5">
+  <div class="ex-head"><h2>演習 Step 5　テストを書き、落ちることを確かめる</h2><span class="min">25分</span><span class="timer" data-min="25"></span></div>
+  <div class="ex-grid">
+    <ol>
+      <li>Agent：「<code>#file:AC.md</code> の各 AC に対応するテストを <code>tests/ac.test.js</code> に書いて。実装はしないで」</li>
+      <li>AC とテストを1件ずつ見比べる（ID・入力・期待値）</li>
+      <li><code>npm test</code> → 落ちる（RED）ことを確かめる</li>
+      <li>コミットしてプッシュし、PR（feat/spec → main）を作る → CI が落ちることを確かめる</li>
+    </ol>
+    <div class="ex-side">
+      <div class="box"><h3>使うもの</h3>チャット（Agent）、<code>testing-conventions.md</code></div>
+      <div class="box"><h3>開始時点</h3>Step 4 のコミット</div>
+      <div class="box ng"><h3>詰まったら</h3>模範を見る：<code>git show solution:tests/ac.test.js</code></div>
+    </div>
+  </div>
+  <div class="goal">ゴール：PR の CI が「テストが落ちている」で止まっている</div>
+  <aside class="notes">
+    【時間】25分。
+    【講師の動き】AI が実装まで書いていないか（logic.js が変わっていないか）を差分で確かめさせる。
+    【話すこと】CI が落ちている PR はマージできない。Step 3 の Ruleset が効いている。
+    【答え】AC 1件につき describe 1つ。メッセージは AC の文言と一字一句そろえる。
+  </aside>
+</section>

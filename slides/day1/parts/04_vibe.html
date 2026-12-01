@@ -1,0 +1,124 @@
+<!-- 1-5 演習 Step 2：バイブコーディング（15:20–17:20） -->
+<section class="divider" id="s1-5-00" data-session="1-5" data-title="Step 2 バイブコーディング" data-phase="vibe" data-toc="扉：1-5 Step 2">
+  <div class="no">1-5</div>
+  <h1>Step 2　バイブコーディングで3機能を実装する</h1>
+  <p class="aim">ねらい：仕様を書かずに AI と対話して実装し、何に困るかを自分で記録できる。</p>
+  <div class="facts"><span>120分</span><span>説明 10 ／ 演習 110</span><span>成果物：実装＋困ったことログ</span><span>ゲート：G3</span></div>
+  <aside class="notes">【時間】0.5分。扉は読み上げない。ねらいの1文だけ言う。</aside>
+</section>
+
+<section id="s1-5-01" data-kind="lecture" data-gate="G3" data-toc="バイブコーディングとは">
+  <h2>バイブコーディング：思いついた言葉で頼み、動きを見て直す</h2>
+  <div class="cols">
+    <div class="box">
+      <h3>得意なこと</h3>
+      <ul>
+        <li>すぐに動くものができる</li>
+        <li>試作・小さな改善</li>
+      </ul>
+    </div>
+    <div class="box ng">
+      <h3>起きやすいこと</h3>
+      <ul>
+        <li>意図とずれる・別の場所が壊れる</li>
+        <li>完成したか判断できない</li>
+      </ul>
+    </div>
+  </div>
+  <p class="lead fragment">今日は「起きやすいこと」を、自分で体験して記録する。</p>
+  <aside class="notes">
+    【時間】3分。
+    【話すこと】バイブコーディングが悪いのではない。向き不向きを体で知るのが今日の目的。
+  </aside>
+</section>
+
+<section id="s1-5-02" data-kind="lecture" data-gate="G3" data-toc="Step 2 のルール">
+  <h2>Step 2 のルール：仕様は書かず、ログは書く</h2>
+  <ul>
+    <li>手がかりは README の「未実装の部分」の表だけ</li>
+    <li>思いついた言葉でチャットに頼む（仕様書は作らない）</li>
+    <li>うまくいったらコミット（セーブポイント）</li>
+    <li>困ったことを <code>vibe-log.md</code> に1行ずつ書く</li>
+    <li>作業ごとに新しいチャットを始める</li>
+  </ul>
+  <aside class="notes">
+    【時間】3分。
+    【話すこと】ログが今日いちばん大事な成果物。明日の比較の材料になる。
+  </aside>
+</section>
+
+<section id="s1-5-03" data-kind="lecture" data-toc="困ったことログの書き方">
+  <h2>困ったことログは「何が起き、どうしたか」を1行で</h2>
+  <div class="code-title">vibe-log.md（例）</div>
+<pre><code class="language-markdown">
+- 15:40 稼働率が 4400% と表示された。頼み直して直った
+- 16:05 重複チェックを頼んだら入力チェックが消えた。Undo した
+- 16:30 終了 = 開始のときどうなるべきか分からない
+</code></pre>
+  <p class="small">分類は振り返りで行う。いまは起きたことをそのまま書く。</p>
+  <aside class="notes">
+    【時間】3分。
+    【話すこと】「分からない」「決めていない」も立派なログ。
+  </aside>
+</section>
+
+<section class="exercise-card" id="s1-5-04" data-kind="exercise" data-gate="G3" data-toc="演習：Step 2 前半">
+  <div class="ex-head"><h2>演習 Step 2（前半）　入力チェックと稼働率</h2><span class="min">55分</span><span class="timer" data-min="55"></span></div>
+  <div class="ex-grid">
+    <ol>
+      <li>入力チェックを頼み、ボードで空の会議名を試す</li>
+      <li>稼働率を頼み、ボードの「稼働率」欄を見る</li>
+      <li>うまくいったらコミット</li>
+      <li>困ったことを <code>vibe-log.md</code> に書く</li>
+    </ol>
+    <div class="ex-side">
+      <div class="box"><h3>使うもの</h3>チャット（Agent）、ボード</div>
+      <div class="box"><h3>開始時点</h3>Step 1 のコミット</div>
+      <div class="box ng"><h3>詰まったら</h3>直前のコミットまで戻してやり直す</div>
+    </div>
+  </div>
+  <div class="goal">ゴール：2機能がボードで動き、ログが3行以上ある</div>
+  <aside class="notes">
+    【時間】55分。途中で各自休憩を取ってよい。
+    【講師の動き】答えは言わない。「どうやって完成を確かめた？」とだけ聞く。
+    【伏線】仕様変更を後半に出す（次ページ）。
+  </aside>
+</section>
+
+<section id="s1-5-05" data-kind="lecture" data-toc="仕様変更（講師から）">
+  <h2>お知らせ：仕様が変わりました</h2>
+  <ul>
+    <li>開始時刻と終了時刻が同じ予約は追加できない</li>
+    <li>空白だけの会議名も「空」とみなす</li>
+    <li>営業時間（9:00〜18:00）の外にかかる予約は追加できない</li>
+  </ul>
+  <p class="lead fragment">実装済みの部分も、この仕様に合わせて直してください。</p>
+  <aside class="notes">
+    【時間】2分。
+    【話すこと】現場ではよくあること。どこを直せばよいか分かるか、壊さずに直せるかを見る。
+    【答え】3つとも Day2 の模範 AC（AC-001-4・AC-001-1・AC-001-5）と同じ内容。営業時間外は画面の選択肢からは起きないので、ボードでは確かめられない。「どう確かめた？」と聞く材料にする。
+  </aside>
+</section>
+
+<section class="exercise-card" id="s1-5-06" data-kind="exercise" data-gate="G3" data-toc="演習：Step 2 後半">
+  <div class="ex-head"><h2>演習 Step 2（後半）　重複判定と仕様変更</h2><span class="min">50分</span><span class="timer" data-min="50"></span></div>
+  <div class="ex-grid">
+    <ol>
+      <li>重複判定を頼み、同じ会議室・同じ時間帯で試す</li>
+      <li>仕様変更を反映する</li>
+      <li>前半の機能が壊れていないかボードで確かめる</li>
+      <li>コミットし、ログを書く</li>
+    </ol>
+    <div class="ex-side">
+      <div class="box"><h3>使うもの</h3>チャット（Agent）、ボード</div>
+      <div class="box"><h3>開始時点</h3>前半のコミット</div>
+      <div class="box ng"><h3>詰まったら</h3>重複判定だけでも完成させる</div>
+    </div>
+  </div>
+  <div class="goal">ゴール：3機能がボードで動いている「と思える」状態でコミットされている</div>
+  <aside class="notes">
+    【時間】50分。
+    【講師の動き】「前半の機能が壊れていないとどう確かめた？」と聞く。npm test を勧めない（振り返りで使う）。
+    【失敗時】時間切れでも問題ない。未完成も振り返りの材料になる。
+  </aside>
+</section>

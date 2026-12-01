@@ -1,0 +1,50 @@
+<!-- 1-3 演習 Step 0：ボードを知る（13:50–14:30） -->
+<section class="divider" id="s1-3-00" data-session="1-3" data-title="Step 0 ボードを知る" data-phase="copilot" data-toc="扉：1-3 Step 0">
+  <div class="no">1-3</div>
+  <h1>Step 0　ボードを知る</h1>
+  <p class="aim">ねらい：コードを読まずに、チャットでアプリの中身を知り、小さな変更をコミットできる。</p>
+  <div class="facts"><span>40分</span><span>説明 5 ／ 演習 35</span><span>成果物：コミット1件</span><span>ゲート：G1</span></div>
+  <aside class="notes">【時間】0.5分。扉は読み上げない。ねらいの1文だけ言う。</aside>
+</section>
+
+<section id="s1-3-01" data-kind="lecture" data-toc="題材：会議室予約ボード">
+  <h2>題材：3つの機能が未実装の会議室予約ボード</h2>
+  <table>
+    <tr><th>機能</th><th>いまの動き</th></tr>
+    <tr><td>予約の入力チェック</td><td>空の会議名でも追加できてしまう</td></tr>
+    <tr><td>稼働率の算出</td><td>「—（未実装）」と表示される</td></tr>
+    <tr><td>予約の重複判定</td><td>時間帯が重なっても追加できてしまう</td></tr>
+  </table>
+  <p class="small">この3機能が2日間の課題。今日はバイブコーディング、明日は仕様駆動で実装する。</p>
+  <aside class="notes">
+    【時間】3分。
+    【操作】ボードを画面共有で見せ、空の会議名で予約を追加して「チェックが無い」ことを見せる。
+    【出典】課題リポジトリ main:README.md「未実装の部分について」。
+  </aside>
+</section>
+
+<section class="exercise-card" id="s1-3-02" data-kind="exercise" data-gate="G1" data-toc="演習：Step 0">
+  <div class="ex-head"><h2>演習 Step 0　ボードを知る</h2><span class="min">35分</span><span class="timer" data-min="35"></span></div>
+  <div class="ex-grid">
+    <ol>
+      <li>作業ブランチを作る：<code>git switch -c feat/day1 day1-start</code></li>
+      <li>Ask：「このアプリは何をする？」を、文脈なしと <code>#codebase</code> ありで聞き比べる</li>
+      <li>Ask：「未実装の機能はどこにある？」と聞き、ファイル名と関数名をメモする</li>
+      <li>Agent：「会議室Dを追加して」と頼み、差分を見て Keep / Undo を選ぶ</li>
+      <li>ボードを再読み込みして確かめ、ソース管理からコミットする</li>
+    </ol>
+    <div class="ex-side">
+      <div class="box"><h3>使うもの</h3>チャット（Ask / Agent）、ソース管理</div>
+      <div class="box"><h3>開始時点</h3><code>day1-start</code> → <code>feat/day1</code> で作業</div>
+      <div class="box ng"><h3>詰まったら</h3>Undo か、ソース管理の「変更を破棄」で戻す</div>
+    </div>
+  </div>
+  <div class="goal">ゴール：会議室Dがボードに表示され、その変更が feat/day1 にコミットされている</div>
+  <aside class="notes">
+    【時間】35分。タイマーは T キーかクリック。
+    【話すこと】main では作業しない。開始時点（タグ）から自分のブランチを作る。2日間ずっとこの形で進める。
+    【講師の動き】文脈あり／なしで答えがどう違ったかを聞く。Agent が config.js 以外を変えていないか一緒に見る。
+    【答え】未実装：logic.js の validateReservation・calcOccupancyRate・isOverlapping。会議室Dは config.js の rooms に1行。
+    【失敗時】コミットのやり方が分からない → 講師が画面共有でソース管理の操作を見せる。
+  </aside>
+</section>
