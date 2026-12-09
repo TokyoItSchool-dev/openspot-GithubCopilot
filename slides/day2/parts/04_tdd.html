@@ -22,15 +22,15 @@
   <aside class="notes">
     【時間】4分。
     【出典】課題リポジトリ day2-start:docs/tasks-template.md（書き方）、solution:Tasks.md（模範）。
-    【話すこと】Tasks は Agent に下書きさせ、人間が関連 AC を確かめる。
+    【話すこと】Tasks は Claude に下書きさせ、人間が関連 AC を確かめる。
   </aside>
 </section>
 
-<section id="s2-6-02" data-kind="lecture" data-gate="G5" data-toc="プロンプトファイル">
-  <h2>TDD の手順はプロンプトファイルにして、毎回同じ手順で頼む</h2>
-  <div class="code-title">.github/prompts/tdd.prompt.md（抜粋）</div>
+<section id="s2-6-02" data-kind="lecture" data-gate="G5" data-toc="カスタムコマンド">
+  <h2>TDD の手順はコマンドにして、毎回同じ手順で頼む</h2>
+  <div class="code-title">.claude/commands/tdd.md（抜粋）</div>
 <pre><code class="language-markdown">
-指定された Task を TDD で実装する。
+Tasks.md の $ARGUMENTS を TDD で実装する。
 1. Tasks.md に説明・関連AC・詳細があるか確かめる。無ければ実装せずに不足を伝える
 2. npm test を実行し、関連テストが落ちる（RED）ことを確かめる
 3. Task の詳細に沿って実装する
@@ -40,9 +40,10 @@
   <p class="small">チャットで <code>/tdd Task-003-1</code> のように呼び出す。</p>
   <aside class="notes">
     【時間】4分。
-    【回収】Day1 のハーネス（copilot-instructions.md）の続き。常に効くものは instructions、呼んだときだけ効くものは prompt。
-    【出典】AIDD-Basic の tdd-flow スキルを Copilot のプロンプトファイルに移したもの。
-    【要リハーサル】当日の VS Code で /tdd の呼び出し方と引数の渡し方を確認。
+    【回収】Day1 のハーネスの続き。常に効くものは CLAUDE.md、呼んだときだけ効くものはコマンド。$ARGUMENTS に /tdd の後ろの文字が入る。
+    【話すこと】同じ中身を Copilot 用に .github/prompts/tdd.prompt.md としても置いてある。
+    【出典】課題リポジトリ day2-start:.claude/commands/tdd.md。
+    【要リハーサル】VS Code の Claude エージェントで /tdd が一覧に出て、引数が渡るか確認。
   </aside>
 </section>
 
@@ -50,7 +51,7 @@
   <div class="ex-head"><h2>演習 Step 6　Tasks → 実装 → CI → マージ</h2><span class="min">70分</span><span class="timer" data-min="70"></span></div>
   <div class="ex-grid">
     <ol>
-      <li>Agent に <code>docs/tasks-template.md</code> の形で <code>Tasks.md</code> を作らせ、関連 AC を確かめてコミット</li>
+      <li>Claude に <code>docs/tasks-template.md</code> の形で <code>Tasks.md</code> を作らせ、関連 AC を確かめてコミット</li>
       <li><code>/tdd Task-001-1</code> のように1件ずつ実装させ、通ったらコミット</li>
       <li>FR-001 → FR-003 → FR-002 の順に進める</li>
       <li>ボードで画面の動きも確かめる</li>
@@ -65,7 +66,7 @@
   <div class="goal">ゴール：CI が通った PR が main にマージされている</div>
   <aside class="notes">
     【時間】70分。途中で各自休憩を取ってよい。
-    【講師の動き】Agent が tests/ を変更していないかを差分で確かめさせる。1タスク＝1コミットを促す。
+    【講師の動き】Claude が tests/ を変更していないかを差分で確かめさせる。1タスク＝1コミットを促す。
     【答え】実装の模範は solution ブランチ（受講者も見てよい）。答え合わせは <code>git diff solution -- logic.js</code>。先に見ると演習にならないので、詰まったときと終わった後に見るよう伝える。
     【失敗時】17:00 の時点で FR-003 が終わらなければ、FR-001 だけで PR をマージして Step 7 に進む。
   </aside>

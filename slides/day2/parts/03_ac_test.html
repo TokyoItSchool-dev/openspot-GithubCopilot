@@ -32,7 +32,7 @@
   <div class="ex-grid">
     <ol>
       <li>最新の main から作業ブランチを作る：<code>git switch main</code> → <code>git pull</code> → <code>git switch -c feat/spec</code></li>
-      <li><code>PRD.md</code> と <code>AC.md</code> を読み、Ask：「AC に抜けている場合はある？」と聞く</li>
+      <li><code>PRD.md</code> と <code>AC.md</code> を読み、Claude に「AC に抜けている場合はある？編集はしないで」と聞く</li>
       <li>採用する AC を<strong>自分で決めて</strong> <code>AC.md</code> に足す（2件以上）</li>
       <li>Day1 の <code>vibe-log.md</code> と見比べ、決めていなかったことが AC になったか確かめる</li>
       <li>コミットする</li>
@@ -83,13 +83,13 @@ describe('AC-003-3: 終了と開始が接する場合（重複なし）', () => 
   <div class="ex-head"><h2>演習 Step 5　テストを書き、落ちることを確かめる</h2><span class="min">25分</span><span class="timer" data-min="25"></span></div>
   <div class="ex-grid">
     <ol>
-      <li>Agent：「<code>#file:AC.md</code> の各 AC に対応するテストを <code>tests/ac.test.js</code> に書いて。実装はしないで」</li>
+      <li>Claude：「<code>AC.md</code> の各 AC に対応するテストを <code>tests/ac.test.js</code> に書いて。実装はしないで」</li>
       <li>AC とテストを1件ずつ見比べる（ID・入力・期待値）</li>
       <li><code>npm test</code> → 落ちる（RED）ことを確かめる</li>
       <li>コミットしてプッシュし、PR（feat/spec → main）を作る → CI が落ちることを確かめる</li>
     </ol>
     <div class="ex-side">
-      <div class="box"><h3>使うもの</h3>チャット（Agent）、<code>testing-conventions.md</code></div>
+      <div class="box"><h3>使うもの</h3>チャット（Claude）、<code>testing-conventions.md</code></div>
       <div class="box"><h3>開始時点</h3>Step 4 のコミット</div>
       <div class="box ng"><h3>詰まったら</h3>模範を見る：<code>git show solution:tests/ac.test.js</code></div>
     </div>

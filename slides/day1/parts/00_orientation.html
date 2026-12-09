@@ -11,7 +11,7 @@
     <li>注意点（学習・ライセンス・秘密情報）とハーネスの作り方を知る</li>
     <li>バイブコーディングと仕様駆動開発の違いを、同じ課題で体験する</li>
   </ul>
-  <p class="meta">2026年12月16日・17日　｜　環境：GitHub Codespaces ＋ GitHub Copilot（Claude API キー）</p>
+  <p class="meta">2026年12月16日・17日　｜　環境：GitHub Codespaces ＋ Day1 GitHub Copilot／Day2 Claude エージェント</p>
   <aside class="notes">
     【時間】1分。
     【話すこと】研修タイトルと位置づけだけ。目的の3行を読み上げる。
@@ -62,15 +62,15 @@
   <h2>環境の確認：4つそろえば準備完了</h2>
   <ul class="check-list">
     <li>Codespace が起動し、VS Code が開いている</li>
-    <li>Copilot のチャット欄が開き、Claude のモデルを選べる</li>
+    <li>Copilot のチャット欄が開き、モデルが「Copilot Fusion」になっている</li>
     <li>ターミナルで <code>python3 -m http.server 3000</code> → ボードが表示される</li>
     <li>別のターミナルで <code>npm test</code> → <code>Tests</code> 行が出る</li>
   </ul>
   <aside class="notes">
     【時間】7分。
     【操作】講師も同じ手順を画面共有で見せる。ポート 3000 の通知 →［ブラウザで開く］。
-    【講師の動き】API キーの登録（モデルの管理）は朝のうちに済んでいるか確認。キーをチャットや画面共有に出さない。
-    【失敗時】Codespace が起動しない → 講師のリポジトリから作り直す。モデルが出ない → キーの再登録。
-    【要リハーサル】ブラウザ版 Codespaces で BYOK のモデル追加ができるか。できなければデスクトップ版 VS Code から接続する手順に切り替える。
+    【講師の動き】右下に「サインイン」が出ていたら GitHub にサインインさせる。入力欄の下のエージェントが「Copilot」になっているか確認（「Claude」は Day2 で使う）。モデル一覧の「Upgrade」は押させない。
+    【失敗時】Codespace が起動しない → 講師のリポジトリから作り直す。チャットが使えない → サインインし直す。
+    【確認済み】ブラウザ版 Codespaces＋Copilot Free では、自分の API キーのモデル（BYOK）は選べない（2026-12-09）。Day1 は Copilot Fusion、Day2 は Claude エージェントで進める。
   </aside>
 </section>
