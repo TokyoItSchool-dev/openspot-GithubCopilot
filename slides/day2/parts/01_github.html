@@ -78,7 +78,7 @@ jobs:
       <h3>置き場所</h3>
       <ul>
         <li>Actions：Settings → Secrets and variables</li>
-        <li>Codespaces：自分の Codespaces の Secrets</li>
+        <li>Codespaces：自分の Codespaces の Secrets（今日の API キー）</li>
         <li>ワークフローからは <code>${{ secrets.名前 }}</code></li>
       </ul>
     </div>
@@ -124,14 +124,14 @@ jobs:
   <div class="ex-head"><h2>演習 Step 3　CI と Ruleset で main を守る</h2><span class="min">40分</span><span class="timer" data-min="40"></span></div>
   <div class="ex-grid">
     <ol>
-      <li><code>feat/day2</code> で Agent に「PR と main への push で npm test を実行する CI を作って」と頼む</li>
+      <li><code>feat/day2</code> で Claude に「PR と main への push で npm test を実行する CI を作って」と頼む</li>
       <li>前のページの形と比べて確かめ、コミットしてプッシュする</li>
       <li>PR（feat/day2 → main）を作り、CI が動いて通ったらマージする</li>
       <li>Ruleset を作る（4つのルール、Status checks に CI を指定）</li>
       <li>main に直接プッシュしてみて、拒否されることを確かめる</li>
     </ol>
     <div class="ex-side">
-      <div class="box"><h3>使うもの</h3>チャット（Agent）、GitHub の Settings</div>
+      <div class="box"><h3>使うもの</h3>チャット（Claude）、GitHub の Settings</div>
       <div class="box"><h3>開始時点</h3><code>feat/day2</code>（day2-start から作成済み）</div>
       <div class="box ng"><h3>詰まったら</h3>講師の ci.yml を写す</div>
     </div>
@@ -139,7 +139,7 @@ jobs:
   <div class="goal">ゴール：main への直接プッシュが拒否され、PR には CI の結果が表示される</div>
   <aside class="notes">
     【時間】40分。
-    【講師の動き】Agent が Node のバージョンや npm install を勝手に変えていないかを一緒に見る。
+    【講師の動き】Claude が Node のバージョンや npm install を勝手に変えていないかを一緒に見る。
     【話すこと】このマージで、Day2 の教材（PRD・AC・ハーネス）と CI が main に入る。PR の作成先が自分の Fork の main になっているか確かめる（Fork 元に向けない）。
     【答え】ci.yml は前のページの形（solution ブランチにもある）。Ruleset の対象は Default branch。
     【失敗時】Status checks の候補に CI が出ない → 一度 PR で CI を動かしてから設定する。

@@ -11,11 +11,11 @@
     <li>PRD → AC → テスト → Tasks → 実装（TDD）の順に開発できる</li>
     <li>バイブコーディングとの違いを、自分の成果物で説明できる</li>
   </ul>
-  <p class="meta">2026年12月17日　｜　環境：GitHub Codespaces ＋ GitHub Copilot（Claude API キー）</p>
+  <p class="meta">2026年12月17日　｜　環境：GitHub Codespaces ＋ Claude エージェント（Claude API キー）</p>
   <aside class="notes">
     【時間】1分。
     【話すこと】目的の3行を読み上げる。
-    【操作】朝のうちに Day2 用の API キーを渡し、モデルの管理で登録してもらう（Day1 のキーは削除済み）。
+    【操作】朝のうちに API キーを渡し、Codespaces の Secrets に ANTHROPIC_API_KEY として登録してもらう（docs/day2-claude-setup.md）。
   </aside>
 </section>
 
@@ -62,5 +62,46 @@
     【話すこと】昨日のコードは消さない。feat/day1 として残し、最後に比べる。
     【要リハーサル】Fork に day2-start タグが入っているか。無ければ <code>git fetch upstream --tags</code>（upstream の設定が要る）。
     【失敗時】受講者の Fork を講師が作り直すか、新しい Fork から Codespace を作る。
+  </aside>
+</section>
+
+<section class="exercise-card" id="s2-1-03" data-kind="exercise" data-toc="演習：Claudeに切り替える">
+  <div class="ex-head"><h2>準備②　チャットを Claude エージェントに切り替える</h2><span class="min">6分</span><span class="timer" data-min="6"></span></div>
+  <div class="ex-grid">
+    <ol>
+      <li>キーが届いているか確かめる：<code>test -n "$ANTHROPIC_API_KEY" &amp;&amp; echo set</code></li>
+      <li>チャットの入力欄の下で、エージェントを「Copilot」から <strong>Claude</strong> に切り替える</li>
+      <li>「このアプリは何をする？」と聞き、答えが返ることを確かめる</li>
+      <li>答えが日本語で、<code>CLAUDE.md</code> のルールに沿っているかを見る</li>
+    </ol>
+    <div class="ex-side">
+      <div class="box"><h3>手順書</h3><code>docs/day2-claude-setup.md</code></div>
+      <div class="box"><h3>キーの置き場所</h3>Codespaces の Secrets だけ</div>
+      <div class="box ng"><h3>missing と出たら</h3>Codespace を停止して開き直す</div>
+    </div>
+  </div>
+  <div class="goal">ゴール：Claude エージェントから答えが返ってくる</div>
+  <aside class="notes">
+    【時間】6分。
+    【話すこと】キーはチャットに貼らない。Secrets に入れると、Codespace の中で環境変数として読まれる。これは Step 3 の Secrets の話の実例になる。
+    【失敗時】Secrets のリポジトリの指定漏れが多い。github.com/settings/codespaces で対象リポジトリを確かめる。
+    【要リハーサル】VS Code の Claude エージェントで CLAUDE.md・.claude/commands・.claude/settings.json が読まれるか。権限の確認（Ask Before Edits）の表示。
+  </aside>
+</section>
+
+<section id="s2-1-04" data-kind="lecture" data-toc="CopilotとClaudeの違い">
+  <h2>ツールが変わっても、ハーネスの考え方は同じ</h2>
+  <table>
+    <tr><th>役目</th><th>Day1（Copilot）</th><th>Day2（Claude）</th></tr>
+    <tr><td>いつも効くルール</td><td><code>.github/copilot-instructions.md</code></td><td><code>CLAUDE.md</code></td></tr>
+    <tr><td>定型の依頼</td><td><code>.github/prompts/*.prompt.md</code></td><td><code>.claude/commands/*.md</code></td></tr>
+    <tr><td>許可するコマンド</td><td>VS Code の設定</td><td><code>.claude/settings.json</code></td></tr>
+    <tr><td>料金</td><td>Copilot の契約</td><td>API キーの従量課金</td></tr>
+  </table>
+  <p class="small">両方に同じルールを書いてある。中身をそろえて保つのもハーネスの手入れのうち。</p>
+  <aside class="notes">
+    【時間】3分。
+    【回収】Day1 の Step 1 で書いた copilot-instructions.md と、day2-start の CLAUDE.md を見比べる。
+    【話すこと】共通の内容は AGENTS.md に置き、各ツールのファイルから参照する形もある（CLAUDE.md の @AGENTS.md）。
   </aside>
 </section>
