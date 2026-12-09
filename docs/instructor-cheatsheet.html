@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>講師用チートシート</title>
+<style>
+:root {
+  --bg: #f7f7f5; --card: #ffffff; --text: #1d232b; --muted: #5b6573; --line: #dde1e6;
+  --primary: #0b224e; --accent: #ff6600; --code-bg: #eef1f5; --ok: #2b8a3e; --ng: #c92a2a;
+  --warn-bg: #fff4e6; --warn-line: #f0a35b; --chip: #e7edf7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161c; --card: #1a2029; --text: #e6e9ee; --muted: #9aa5b4; --line: #2c3440;
+    --primary: #9cc0ff; --accent: #ff8a3d; --code-bg: #232b36; --ok: #69db7c; --ng: #ff8787;
+    --warn-bg: #2d2416; --warn-line: #a86a2b; --chip: #24324a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161c; --card: #1a2029; --text: #e6e9ee; --muted: #9aa5b4; --line: #2c3440;
+  --primary: #9cc0ff; --accent: #ff8a3d; --code-bg: #232b36; --ok: #69db7c; --ng: #ff8787;
+  --warn-bg: #2d2416; --warn-line: #a86a2b; --chip: #24324a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  font-size: 15px; line-height: 1.65;
+}
+header {
+  background: var(--card); border-bottom: 3px solid var(--accent);
+  padding: 16px 20px; position: sticky; top: 0; z-index: 5;
+}
+header h1 { margin: 0; font-size: 20px; color: var(--primary); }
+header p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+nav { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+nav a {
+  font-size: 13px; text-decoration: none; color: var(--primary);
+  background: var(--chip); padding: 3px 10px; border-radius: 999px;
+}
+main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+section {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px 18px; margin-bottom: 16px; scroll-margin-top: 130px;
+}
+h2 { margin: 0 0 10px; font-size: 18px; color: var(--primary); border-left: 5px solid var(--accent); padding-left: 10px; }
+h3 { margin: 16px 0 6px; font-size: 15px; color: var(--primary); }
+.warn {
+  background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 8px;
+  padding: 8px 12px; margin: 8px 0;
+}
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 14px; }
+th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+th { background: var(--code-bg); white-space: nowrap; }
+td.t { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--muted); }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 13px; font-family: Consolas, "SF Mono", monospace; }
+.cmd {
+  display: flex; align-items: flex-start; gap: 8px; background: var(--code-bg);
+  border-radius: 6px; padding: 6px 8px; margin: 4px 0;
+}
+.cmd code { background: none; padding: 0; flex: 1; white-space: pre-wrap; word-break: break-all; }
+.cmd button {
+  flex: none; font-size: 12px; border: 1px solid var(--line); background: var(--card);
+  color: var(--text); border-radius: 4px; padding: 2px 8px; cursor: pointer;
+}
+.ok { color: var(--ok); font-weight: 700; }
+.ng { color: var(--ng); font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+ul.check { list-style: none; padding-left: 0; margin: 4px 0; }
+ul.check li { padding-left: 1.6em; text-indent: -1.6em; }
+ul.check li::before { content: "☐ "; color: var(--accent); }
+a { color: var(--primary); }
+.small { font-size: 13px; color: var(--muted); }
+@media (max-width: 600px) {
+  header { position: static; }
+  main { padding: 10px 16px; }
+  section { padding: 12px; }
+}
+@media print {
+  header { position: static; }
+  nav, .cmd button { display: none; }
+  section { break-inside: avoid-page; border: 1px solid #999; }
+  body { background: #fff; color: #000; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>GitHub Copilot 実践研修　講師用チートシート</h1>
+  <p>2026年12月16日・17日　各日 13:00〜18:00　｜　<strong>講師専用：答えを含むため受講生に配らない</strong></p>
+  <nav>
+    <a href="#links">リンク</a>
+    <a href="#before">前日まで</a>
+    <a href="#day1">Day1</a>
+    <a href="#day2">Day2</a>
+    <a href="#commands">受講生のコマンド</a>
+    <a href="#answers">答え</a>
+    <a href="#trouble">トラブル対応</a>
+    <a href="#apikey">API キー</a>
+    <a href="#open">未確認事項</a>
+  </nav>
+</header>
+<main>
+
+<section id="links">
+  <h2>リンク</h2>
+  <div class="table-wrap"><table>
+    <tr><th>用途</th><th>場所</th></tr>
+    <tr><td>課題リポジトリ（受講生が Fork）</td><td><a href="https://github.com/y-okuda-tis/copilot-training-board">github.com/y-okuda-tis/copilot-training-board</a></td></tr>
+    <tr><td>スライドのリポジトリ</td><td><a href="https://github.com/TokyoItSchool-dev/openspot-GithubCopilot">github.com/TokyoItSchool-dev/openspot-GithubCopilot</a></td></tr>
+    <tr><td>スライドを手元で表示</td><td><code>http://localhost:8123/day1/</code>・<code>/day2/</code>（下の「スライドの表示」を先に実行）</td></tr>
+    <tr><td>Codespaces の Secrets（Day2 のキー登録）</td><td><a href="https://github.com/settings/codespaces">github.com/settings/codespaces</a></td></tr>
+    <tr><td>Codespace の一覧（停止・削除）</td><td><a href="https://github.com/codespaces">github.com/codespaces</a></td></tr>
+    <tr><td>Day2 の準備手順（受講生向け）</td><td>課題リポジトリの <code>docs/day2-claude-setup.md</code>（<code>day2-start</code> 以降）</td></tr>
+  </table></div>
+  <h3>スライドの表示（PowerShell、openspot-GithubCopilot フォルダで）</h3>
+  <div class="cmd"><code>python -X utf8 slides/tools/build.py</code><button>コピー</button></div>
+  <div class="cmd"><code>python -m http.server 8123 --bind 127.0.0.1 --directory slides</code><button>コピー</button></div>
+  <p class="small">キー操作：→／← めくる、<strong>S 講師ビュー</strong>（ノート・次のページ・経過時間）、N ノート表示、<strong>T 演習タイマー</strong>、B 目次、F 全画面。</p>
+</section>
+
+<section id="before">
+  <h2>前日までのチェックリスト</h2>
+  <div class="grid">
+    <div>
+      <h3>受講生にしてもらうこと</h3>
+      <ul class="check">
+        <li>課題リポジトリを Fork（<strong>「Copy the main branch only」のチェックを外す</strong>）</li>
+        <li>Fork から Codespace を作成（2コア）。自動で <code>npm ci</code> が走る</li>
+        <li>Codespace で Copilot にサインイン（右下の「サインイン」）</li>
+        <li>Fork を<strong>公開</strong>のままにする（Free で Ruleset を使うため）</li>
+      </ul>
+    </div>
+    <div>
+      <h3>講師がすること</h3>
+      <ul class="check">
+        <li>Anthropic Console で研修用ワークスペースを作り、利用額の上限を設定してキーを発行</li>
+        <li>スライドを <code>build.py</code> で組み立て、講師ビュー（S）が開くことを確認</li>
+        <li>受講者用 PDF・配布版 ZIP は研修後に渡す（演習の答えに触れるため）</li>
+        <li>Push Protection のデモ用に、<strong>無効化済み</strong>のキーを用意</li>
+        <li>別アカウントで Fork したとき、タグと <code>solution</code> がコピーされるか確認</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="day1">
+  <h2>Day1（12/16）Copilot を知り、バイブコーディングで解く</h2>
+  <p class="small">チャットは <strong>Copilot</strong>（無料プラン、モデルは <strong>Copilot Fusion</strong>）。モデル一覧の「Upgrade」は押させない。</p>
+  <div class="table-wrap"><table>
+    <tr><th>時間</th><th>内容</th><th>スライド</th><th>講師のポイント</th></tr>
+    <tr><td class="t">13:00–13:15</td><td>オリエンテーション・環境の確認</td><td>s1-1-01〜03</td><td>サインイン済みか、エージェントが「Copilot」か、ボードと <code>npm test</code>（4 passed）</td></tr>
+    <tr><td class="t">13:15–13:50</td><td>Copilot の全体像（補完はデモだけ）</td><td>s1-2-00〜08</td><td>デモ：Agent に「会議室Dを追加して」→ 差分 → Keep → コミット。終わったら元に戻す</td></tr>
+    <tr><td class="t">13:50–14:30</td><td><strong>Step 0</strong> ボードを知る（演習35分）</td><td>s1-3-02</td><td>最初に <code>git switch -c feat/day1 day1-start</code>。文脈あり／なしの違いを聞く</td></tr>
+    <tr><td class="t">14:30–14:40</td><td>休憩</td><td></td><td></td></tr>
+    <tr><td class="t">14:40–15:20</td><td>注意点とハーネス／<strong>Step 1</strong>（演習15分）</td><td>s1-4-00〜06</td><td><code>.github/copilot-instructions.md</code> を10行以内で。参照一覧に出るか確認</td></tr>
+    <tr><td class="t">15:20–16:25</td><td><strong>Step 2 前半</strong> 入力チェック・稼働率（演習55分）</td><td>s1-5-00〜04</td><td>答えは言わない。「どうやって完成を確かめた？」とだけ聞く</td></tr>
+    <tr><td class="t">16:25–16:30</td><td><strong>仕様変更を発表</strong></td><td>s1-5-05</td><td>開始＝終了は不可／空白だけの会議名は空／営業時間外は不可</td></tr>
+    <tr><td class="t">16:30–17:20</td><td><strong>Step 2 後半</strong> 重複判定と仕様変更（演習50分）</td><td>s1-5-06</td><td><code>npm test</code> は勧めない（振り返りで使う）</td></tr>
+    <tr><td class="t">17:20–18:00</td><td>振り返り：<code>npm test</code>・ログを4分類</td><td>s1-6-00〜04</td><td>最後に <code>git push -u origin feat/day1</code></td></tr>
+  </table></div>
+  <div class="warn">Copilot Free のチャット回数に上限がある。上限に届いたら、講師の画面で続ける・作業ごとに新しいチャットを徹底する。</div>
+</section>
+
+<section id="day2">
+  <h2>Day2（12/17）GitHub を整え、仕様駆動で解き直す</h2>
+  <p class="small">チャットは <strong>Claude エージェント</strong>（API キーは Codespaces の Secrets）。モデルは <strong>Sonnet 5.5</strong> を推奨（Haiku は安いが失敗が増えやすい）。</p>
+  <div class="table-wrap"><table>
+    <tr><th>時間</th><th>内容</th><th>スライド</th><th>講師のポイント</th></tr>
+    <tr><td class="t">13:00–13:20</td><td>オリエンテーション・準備①②・Copilot と Claude の違い</td><td>s2-1-01〜04</td><td>① <code>feat/day2</code> を作る ② キーの反映を確認して Claude に切り替え</td></tr>
+    <tr><td class="t">13:20–14:20</td><td><strong>Step 3</strong> CI と Ruleset（演習40分）</td><td>s2-2-00〜07</td><td>Actions を先、Ruleset を後。PR の作成先が自分の Fork の main か確認</td></tr>
+    <tr><td class="t">14:20–14:45</td><td>仕様駆動開発とは（5分短縮で進める）</td><td>s2-3-00〜06</td><td>Spec Kit の対応表はさらっと</td></tr>
+    <tr><td class="t">14:45–14:55</td><td>休憩</td><td></td><td></td></tr>
+    <tr><td class="t">14:55–15:20</td><td><strong>Step 4</strong> AC の抜けを埋める（演習25分）</td><td>s2-4-00〜02</td><td>最新の main から <code>feat/spec</code>。AI の候補を全部採用していないか</td></tr>
+    <tr><td class="t">15:20–15:50</td><td><strong>Step 5</strong> テストを書く RED（演習25分）</td><td>s2-5-00〜02</td><td>logic.js を変えていないか差分で確認。PR の CI が<strong>落ちる</strong>ことを見せる</td></tr>
+    <tr><td class="t">15:50–17:10</td><td><strong>Step 6</strong> Tasks → <code>/tdd</code> → CI → マージ（演習70分）</td><td>s2-6-00〜04</td><td>必須 FR-001・FR-003。<strong>17:00 で未完なら FR-001 だけでマージ</strong></td></tr>
+    <tr><td class="t">17:10–17:25</td><td><strong>Step 7</strong> Day1 と比べる（演習15分）</td><td>s2-7-01</td><td><code>feat/day1</code> と <code>main</code> を4観点で比較</td></tr>
+    <tr><td class="t">17:25–18:00</td><td>まとめ・質疑・アンケート</td><td>s2-8-00〜s2-9-00</td><td>終了後、API キーとワークスペースを削除</td></tr>
+  </table></div>
+</section>
+
+<section id="commands">
+  <h2>受講生が使うコマンド（Codespace のターミナル）</h2>
+  <div class="grid">
+    <div>
+      <h3>共通</h3>
+      <div class="cmd"><code>python3 -m http.server 3000</code><button>コピー</button></div>
+      <div class="cmd"><code>npm test</code><button>コピー</button></div>
+      <h3>Day1</h3>
+      <div class="cmd"><code>git switch -c feat/day1 day1-start</code><button>コピー</button></div>
+      <div class="cmd"><code>git push -u origin feat/day1</code><button>コピー</button></div>
+    </div>
+    <div>
+      <h3>Day2</h3>
+      <div class="cmd"><code>git switch -c feat/day2 day2-start</code><button>コピー</button></div>
+      <div class="cmd"><code>test -n "$ANTHROPIC_API_KEY" &amp;&amp; echo set || echo missing</code><button>コピー</button></div>
+      <div class="cmd"><code>git switch main &amp;&amp; git pull &amp;&amp; git switch -c feat/spec</code><button>コピー</button></div>
+      <div class="cmd"><code>/tdd Task-001-1</code><button>コピー</button></div>
+      <h3>答え合わせ</h3>
+      <div class="cmd"><code>git show solution:AC.md</code><button>コピー</button></div>
+      <div class="cmd"><code>git show solution:tests/ac.test.js</code><button>コピー</button></div>
+      <div class="cmd"><code>git diff solution -- logic.js</code><button>コピー</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="answers">
+  <h2>答え（講師のみ）</h2>
+  <h3><code>npm test</code> の期待値</h3>
+  <div class="table-wrap"><table>
+    <tr><th>時点</th><th>結果</th></tr>
+    <tr><td><code>day1-start</code>／<code>day2-start</code></td><td>4 passed（時刻の変換と初期データだけ。3機能は1件もテストされていない）</td></tr>
+    <tr><td>Step 5 の後（AC テストあり・未実装）</td><td class="ng">落ちる（模範では 17 failed ｜ 4 passed）</td></tr>
+    <tr><td><code>solution</code></td><td class="ok">21 passed</td></tr>
+  </table></div>
+
+  <div class="grid">
+    <div>
+      <h3>Step 0</h3>
+      <p>未実装は <code>logic.js</code> の <code>validateReservation</code>・<code>calcOccupancyRate</code>・<code>isOverlapping</code>。会議室Dは <code>config.js</code> の <code>rooms</code> に1行足すだけ。</p>
+      <h3>Step 2 の仕様変更（Day2 の模範 AC と同じ）</h3>
+      <ul>
+        <li>開始＝終了は不可 → AC-001-4</li>
+        <li>空白だけの会議名は空 → AC-001-1</li>
+        <li>営業時間外は不可 → AC-001-5（画面の選択肢からは起きない＝ボードでは確かめられない）</li>
+      </ul>
+      <h3>Step 3 の Ruleset（対象：Default branch）</h3>
+      <ul>
+        <li>Restrict deletions</li>
+        <li>Block force pushes</li>
+        <li>Require a pull request（承認数は 0）</li>
+        <li>Require status checks to pass（CI を指定。一度 CI を動かしてから）</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Step 4 の模範 AC（文言まで決める）</h3>
+      <div class="table-wrap"><table>
+        <tr><th>AC</th><th>メッセージ</th></tr>
+        <tr><td>AC-001-1 会議名が空</td><td>会議名を入力してください</td></tr>
+        <tr><td>AC-001-2 開始＞終了</td><td>開始時刻が終了時刻より後になっています</td></tr>
+        <tr><td>AC-001-4 開始＝終了</td><td>終了時刻は開始時刻より後にしてください</td></tr>
+        <tr><td>AC-001-5 営業時間外</td><td>営業時間内（09:00〜18:00）で予約してください</td></tr>
+        <tr><td>AC-001-6 会議室なし</td><td>会議室を選択してください</td></tr>
+      </table></div>
+      <p class="small">重複時のメッセージは app.js 側で固定：「同じ会議室で時間帯が重複しています。」。稼働率は app.js が <code>Math.round(割合×100)</code>% で表示（AC-002-2 は 4/9 → 44%）。</p>
+    </div>
+  </div>
+  <h3>Step 3 の CI（<code>.github/workflows/ci.yml</code>、solution にもある）</h3>
+  <div class="cmd"><code>name: CI
+on:
+  pull_request:
+  push: { branches: [main] }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm test</code><button>コピー</button></div>
+</section>
+
+<section id="trouble">
+  <h2>トラブル対応</h2>
+  <div class="table-wrap"><table>
+    <tr><th>症状</th><th>対処</th></tr>
+    <tr><td>チャットが「No models available」</td><td>右下の「サインイン」で GitHub にサインイン。エージェントを Day1 は「Copilot」に切り替える</td></tr>
+    <tr><td>ボードが表示されない</td><td>［ポート］タブの 3000 の地球儀アイコン。ファイル一覧が出たらリポジトリ直下で起動し直す</td></tr>
+    <tr><td><code>day1-start</code>／<code>day2-start</code> が無い</td><td>Fork 時にタグがコピーされていない。<code>git fetch -f https://github.com/y-okuda-tis/copilot-training-board.git 'refs/tags/*:refs/tags/*'</code></td></tr>
+    <tr><td>Day2 で <code>/tdd</code> が出ない・<code>CLAUDE.md</code> が無い</td><td><code>feat/day2</code> が古い <code>day2-start</code> から作られている。上のコマンドでタグを更新し、<code>feat/day2</code> を作り直して Reload Window</td></tr>
+    <tr><td>キー確認が <code>missing</code></td><td>Secrets の対象リポジトリが選ばれていない。直したら Codespace を停止して開き直す</td></tr>
+    <tr><td>Claude が 429 エラー</td><td>レート制限。少し待つ。続くなら講師の画面で進める</td></tr>
+    <tr><td>Status checks に CI が出ない</td><td>一度 PR で CI を動かしてから Ruleset を設定する</td></tr>
+    <tr><td>main への直接プッシュが通ってしまう</td><td>Ruleset の Enforcement が Active か、対象が Default branch か確認</td></tr>
+    <tr><td>AI がテストを書き換えた</td><td>差分を見せて Undo。<code>CLAUDE.md</code>／<code>copilot-instructions.md</code> の「tests/ は変更しない」を指して頼み直す</td></tr>
+    <tr><td>キーを貼ってしまった</td><td>すぐに Console でそのキーを削除し、新しいキーを配り直す</td></tr>
+  </table></div>
+</section>
+
+<section id="apikey">
+  <h2>API キーの運用（Day2）</h2>
+  <ul>
+    <li>置き場所は <strong>Codespaces の Secrets（<code>ANTHROPIC_API_KEY</code>）だけ</strong>。チャット・ファイル・画面共有に出さない</li>
+    <li>予算の目安：Day2 のみで約 10〜25 ドル（Sonnet 5.5）。ワークスペースの上限は 40 ドル程度</li>
+    <li>研修中に Console の利用状況を確認（目安 15:30・16:30）。増えすぎなら「作業ごとに新しいチャット」を徹底</li>
+    <li>終了後：キーとワークスペースを削除。受講生には Codespace の停止・削除を案内</li>
+  </ul>
+</section>
+
+<section id="open">
+  <h2>確認済み／未確認</h2>
+  <div class="table-wrap"><table>
+    <tr><th>項目</th><th>状態</th></tr>
+    <tr><td>Codespace の自動セットアップ（Node 22・<code>npm ci</code>・ポート3000）</td><td class="ok">確認済み</td></tr>
+    <tr><td>ブランチ作成・<code>npm test</code>（4／21 passed）・ボード表示</td><td class="ok">確認済み</td></tr>
+    <tr><td>ブラウザ版 Codespaces＋Copilot Free で BYOK</td><td class="ng">使えない（Day1 は Copilot Fusion）</td></tr>
+    <tr><td>Claude エージェントが <code>/tdd</code> を読み、引数が渡る</td><td class="ok">確認済み</td></tr>
+    <tr><td><code>.claude/settings.json</code> の許可（<code>npm test</code> が確認なしで動くか）</td><td>未確認</td></tr>
+    <tr><td>別アカウントで Fork したとき、タグと <code>solution</code> がコピーされるか</td><td>未確認</td></tr>
+    <tr><td>Copilot Free のチャット回数の上限（Copilot Fusion が対象か）</td><td>未確認</td></tr>
+    <tr><td>無効化済みのキーで Push Protection が反応するか</td><td>未確認</td></tr>
+    <tr><td>Step 6 を Sonnet で通したときの時間と費用</td><td>未確認</td></tr>
+  </table></div>
+</section>
+
+</main>
+<script>
+document.querySelectorAll('.cmd button').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var text = btn.previousElementSibling.textContent;
+    var done = function () { btn.textContent = 'コピー済み'; setTimeout(function () { btn.textContent = 'コピー'; }, 1500); };
+    try {
+      navigator.clipboard.writeText(text).then(done, function () {});
+    } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>
