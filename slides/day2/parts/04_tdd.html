@@ -35,6 +35,7 @@ Tasks.md の $ARGUMENTS を TDD で実装する。
 2. npm test を実行し、関連テストが落ちる（RED）ことを確かめる
 3. Task の詳細に沿って実装する
 4. npm test を実行し、すべて通る（GREEN）ことを確かめる
+npm test は単体で実行する（ほかのコマンドとつなげない）
 禁止：tests/ の変更。必要なら理由を報告して止まる
 </code></pre>
   <p class="small">チャットで <code>/tdd Task-003-1</code> のように呼び出す。</p>
@@ -53,7 +54,7 @@ Tasks.md の $ARGUMENTS を TDD で実装する。
     <ol>
       <li>Claude に <code>docs/tasks-template.md</code> の形で <code>Tasks.md</code> を作らせ、関連 AC を確かめてコミット</li>
       <li><code>/tdd Task-001-1</code> のように1件ずつ実装させ、通ったらコミット</li>
-      <li>FR-001 → FR-003 → FR-002 の順に進める</li>
+      <li>FR-001 → FR-003 → FR-002 の順に呼ぶ（Tasks.md の並びと違ってよい）</li>
       <li>ボードで画面の動きも確かめる</li>
       <li>プッシュ → PR（feat/spec → main）の CI が通ったらマージする</li>
     </ol>
@@ -67,6 +68,9 @@ Tasks.md の $ARGUMENTS を TDD で実装する。
   <aside class="notes">
     【時間】70分。途中で各自休憩を取ってよい。
     【講師の動き】Claude が tests/ を変更していないかを差分で確かめさせる。1タスク＝1コミットを促す。
+    【講師の動き】Tasks.md に、AC にない「チェックの優先順位」を AI が自分で決めて書くことがある（通し確認で実際に起きた）。「決めたのは誰？」と聞き、人間が採用を判断する話につなげる。
+    【話すこと】研修の優先度（FR-002 は時間があれば）はスライドにしか書いていないので、AI は知らない。/tdd を呼ぶ順番で人間が優先度を決める。
+    【確認済み】Sonnet で Tasks.md 作成から 21 passed まで約17分・約0.3ドル（2026-12-10、やり直しを含む）。npm test を他のコマンドとつなげたときだけ確認ダイアログが出た。
     【答え】実装の模範は solution ブランチ（受講者も見てよい）。答え合わせは <code>git diff solution -- logic.js</code>。先に見ると演習にならないので、詰まったときと終わった後に見るよう伝える。
     【失敗時】17:00 の時点で FR-003 が終わらなければ、FR-001 だけで PR をマージして Step 7 に進む。
   </aside>

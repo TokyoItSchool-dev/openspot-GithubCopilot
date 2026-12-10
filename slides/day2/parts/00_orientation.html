@@ -66,26 +66,29 @@
 </section>
 
 <section class="exercise-card" id="s2-1-03" data-kind="exercise" data-toc="演習：Claudeに切り替える">
-  <div class="ex-head"><h2>準備②　チャットを Claude エージェントに切り替える</h2><span class="min">6分</span><span class="timer" data-min="6"></span></div>
+  <div class="ex-head"><h2>準備②　チャットを Claude エージェントに切り替える</h2><span class="min">8分</span><span class="timer" data-min="8"></span></div>
   <div class="ex-grid">
     <ol>
       <li>キーが届いているか確かめる：<code>test -n "$ANTHROPIC_API_KEY" &amp;&amp; echo set</code></li>
-      <li>チャットの入力欄の下で、エージェントを「Copilot」から <strong>Claude</strong> に切り替える</li>
-      <li>「このアプリは何をする？」と聞き、答えが返ることを確かめる</li>
-      <li>答えが日本語で、<code>CLAUDE.md</code> のルールに沿っているかを見る</li>
+      <li><code>feat/day2</code> にいることを確かめ、<code>F1</code> →「Developer: Reload Window」</li>
+      <li>チャットの <strong>＋（新しいチャット）</strong>で、エージェントを <strong>Claude</strong>、モデルを <strong>Sonnet</strong> にする</li>
+      <li>「CLAUDE.md のルールを3つ挙げて」と聞く</li>
+      <li>入力欄に <code>/</code> と打ち、一覧に <code>tdd</code> が出ることを確かめる</li>
     </ol>
     <div class="ex-side">
       <div class="box"><h3>手順書</h3><code>docs/day2-claude-setup.md</code></div>
       <div class="box"><h3>キーの置き場所</h3>Codespaces の Secrets だけ</div>
-      <div class="box ng"><h3>missing と出たら</h3>Codespace を停止して開き直す</div>
+      <div class="box ng"><h3>ルールを答えられない</h3>手順2〜3をやり直す</div>
     </div>
   </div>
-  <div class="goal">ゴール：Claude エージェントから答えが返ってくる</div>
+  <div class="goal">ゴール：CLAUDE.md のルールを答え、/tdd が一覧に出る</div>
   <aside class="notes">
-    【時間】6分。
+    【時間】8分。
+    【話すこと】Claude のチャットは、始めた時点のファイルしか読まない。CLAUDE.md と .claude/ は day2-start にしかないので、ブランチを切り替えてから再読み込みし、新しいチャットで始める。
     【話すこと】キーはチャットに貼らない。Secrets に入れると、Codespace の中で環境変数として読まれる。これは Step 3 の Secrets の話の実例になる。
-    【失敗時】Secrets のリポジトリの指定漏れが多い。github.com/settings/codespaces で対象リポジトリを確かめる。
-    【要リハーサル】VS Code の Claude エージェントで CLAUDE.md・.claude/commands・.claude/settings.json が読まれるか。権限の確認（Ask Before Edits）の表示。
+    【失敗時】キー確認が missing → Secrets の対象リポジトリの指定漏れが多い。直したら Codespace を停止して開き直す。
+    【失敗時】ルールを読まずに始めたチャットは、tests/ を書き換えたり、README を見て day1-start に移ろうとしたりした（2026-12-10 の通し確認で実際に起きた）。確認ダイアログは Skip、書き換えは <code>git checkout -- tests/</code> で戻す。
+    【確認済み】Reload Window と新しいチャットの後は、CLAUDE.md・/tdd・.claude/settings.json が読まれた（2026-12-10）。
   </aside>
 </section>
 
