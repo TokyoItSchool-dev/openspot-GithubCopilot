@@ -131,6 +131,7 @@ a { color: var(--primary); }
         <li>Fork から Codespace を作成（2コア）。自動で <code>npm ci</code> が走る</li>
         <li>Codespace で Copilot にサインイン（右下の「サインイン」）</li>
         <li>Fork を<strong>公開</strong>のままにする（Free で Ruleset を使うため）</li>
+        <li>右下の Copilot アイコンで、<strong>12月のクレジットが残っているか</strong>確認（月200、Day1 で約15〜40使う）。研修まで Copilot を使いすぎない</li>
       </ul>
     </div>
     <div>
@@ -161,7 +162,7 @@ a { color: var(--primary); }
     <tr><td class="t">16:30–17:20</td><td><strong>Step 2 後半</strong> 重複判定と仕様変更（演習50分）</td><td>s1-5-06</td><td><code>npm test</code> は勧めない（振り返りで使う）</td></tr>
     <tr><td class="t">17:20–18:00</td><td>振り返り：<code>npm test</code>・ログを4分類</td><td>s1-6-00〜04</td><td>最後に <code>git push -u origin feat/day1</code></td></tr>
   </table></div>
-  <div class="warn">Copilot Free のチャット回数に上限がある。上限に届いたら、講師の画面で続ける・作業ごとに新しいチャットを徹底する。</div>
+  <div class="warn">Copilot Free は月200クレジット。実測で依頼1回あたり約0.3、Day1 全体で約15〜40（枠の約20％）なので通常は足りる。枠を使い切っている受講生がいたら、講師の画面で続けるか、Day2 用の Claude エージェントを前倒しで使う。<br>Step 2 では、ルールが無いので Copilot が <code>tests/</code> や README まで書き換えることがある（実測で起きた）。振り返りと Day2 の「tests/ は変更しない」の題材にする。</div>
 </section>
 
 <section id="day2">
@@ -305,7 +306,7 @@ jobs:
     <tr><td>Step 6 の通し（Tasks.md 作成 → <code>/tdd</code> ×3 → 21 passed）</td><td class="ok">確認済み：約17分・約0.3ドル</td></tr>
     <tr><td><code>.claude/settings.json</code> の許可（<code>npm test</code> が確認なしで動くか）</td><td class="ok">確認済み（単体のときだけ。つなげると確認が出る）</td></tr>
     <tr><td>別アカウントで Fork したとき、タグと <code>solution</code> がコピーされるか</td><td class="ok">確認済み（「Copy the main branch only」を外した場合）</td></tr>
-    <tr><td>Copilot Free のチャット回数の上限（Copilot Fusion が対象か）</td><td>未確認</td></tr>
+    <tr><td>Copilot Free の上限（Copilot Fusion が対象か）</td><td class="ok">確認済み：月200クレジット、Fusion も消費。Day1 で約15〜40</td></tr>
     <tr><td>無効化済みのキーで Push Protection が反応するか</td><td>未確認</td></tr>
   </table></div>
 </section>
