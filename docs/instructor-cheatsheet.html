@@ -140,7 +140,7 @@ a { color: var(--primary); }
         <li>スライドを <code>build.py</code> で組み立て、講師ビュー（S）が開くことを確認</li>
         <li>受講者用 PDF・配布版 ZIP は研修後に渡す（演習の答えに触れるため）</li>
         <li>Push Protection のデモ用に、<strong>無効化済み</strong>のキーを用意</li>
-        <li>別アカウントで Fork したとき、タグと <code>solution</code> がコピーされるか確認</li>
+        <li>受講生の Fork で <code>git tag</code> → <code>day1-start</code>・<code>day2-start</code> が出るか確認（Fork 元を非公開に戻す運用なら、戻す前に全員分）</li>
       </ul>
     </div>
   </div>
@@ -304,7 +304,7 @@ jobs:
     <tr><td>Reload Window ＋新しいチャットで <code>CLAUDE.md</code> のルールが効く</td><td class="ok">確認済み（それ以前のチャットでは効かない）</td></tr>
     <tr><td>Step 6 の通し（Tasks.md 作成 → <code>/tdd</code> ×3 → 21 passed）</td><td class="ok">確認済み：約17分・約0.3ドル</td></tr>
     <tr><td><code>.claude/settings.json</code> の許可（<code>npm test</code> が確認なしで動くか）</td><td class="ok">確認済み（単体のときだけ。つなげると確認が出る）</td></tr>
-    <tr><td>別アカウントで Fork したとき、タグと <code>solution</code> がコピーされるか</td><td>未確認</td></tr>
+    <tr><td>別アカウントで Fork したとき、タグと <code>solution</code> がコピーされるか</td><td class="ok">確認済み（「Copy the main branch only」を外した場合）</td></tr>
     <tr><td>Copilot Free のチャット回数の上限（Copilot Fusion が対象か）</td><td>未確認</td></tr>
     <tr><td>無効化済みのキーで Push Protection が反応するか</td><td>未確認</td></tr>
   </table></div>
