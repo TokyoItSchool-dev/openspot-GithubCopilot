@@ -169,13 +169,13 @@ a { color: var(--primary); }
   <p class="small">チャットは <strong>Claude エージェント</strong>（API キーは Codespaces の Secrets）。モデルは <strong>Sonnet 5.5</strong> を推奨（Haiku は安いが失敗が増えやすい）。</p>
   <div class="table-wrap"><table>
     <tr><th>時間</th><th>内容</th><th>スライド</th><th>講師のポイント</th></tr>
-    <tr><td class="t">13:00–13:20</td><td>オリエンテーション・準備①②・Copilot と Claude の違い</td><td>s2-1-01〜04</td><td>① <code>feat/day2</code> を作る ② キーの反映を確認して Claude に切り替え</td></tr>
+    <tr><td class="t">13:00–13:20</td><td>オリエンテーション・準備①②・Copilot と Claude の違い</td><td>s2-1-01〜04</td><td>① <code>feat/day2</code> を作る ② キー確認 → <strong>Reload Window → 新しいチャット</strong>で Claude・Sonnet →「CLAUDE.md のルールを3つ挙げて」→ <code>/</code> で <code>tdd</code> が出るか</td></tr>
     <tr><td class="t">13:20–14:20</td><td><strong>Step 3</strong> CI と Ruleset（演習40分）</td><td>s2-2-00〜07</td><td>Actions を先、Ruleset を後。PR の作成先が自分の Fork の main か確認</td></tr>
     <tr><td class="t">14:20–14:45</td><td>仕様駆動開発とは（5分短縮で進める）</td><td>s2-3-00〜06</td><td>Spec Kit の対応表はさらっと</td></tr>
     <tr><td class="t">14:45–14:55</td><td>休憩</td><td></td><td></td></tr>
     <tr><td class="t">14:55–15:20</td><td><strong>Step 4</strong> AC の抜けを埋める（演習25分）</td><td>s2-4-00〜02</td><td>最新の main から <code>feat/spec</code>。AI の候補を全部採用していないか</td></tr>
     <tr><td class="t">15:20–15:50</td><td><strong>Step 5</strong> テストを書く RED（演習25分）</td><td>s2-5-00〜02</td><td>logic.js を変えていないか差分で確認。PR の CI が<strong>落ちる</strong>ことを見せる</td></tr>
-    <tr><td class="t">15:50–17:10</td><td><strong>Step 6</strong> Tasks → <code>/tdd</code> → CI → マージ（演習70分）</td><td>s2-6-00〜04</td><td>必須 FR-001・FR-003。<strong>17:00 で未完なら FR-001 だけでマージ</strong></td></tr>
+    <tr><td class="t">15:50–17:10</td><td><strong>Step 6</strong> Tasks → <code>/tdd</code> → CI → マージ（演習70分）</td><td>s2-6-00〜04</td><td><code>/tdd</code> は FR-001 → FR-003 → FR-002 の順に呼ぶ（Tasks.md の並びと違ってよい）。<strong>17:00 で未完なら FR-001 だけでマージ</strong>。AI が AC にない優先順位を決めていたら「決めたのは誰？」</td></tr>
     <tr><td class="t">17:10–17:25</td><td><strong>Step 7</strong> Day1 と比べる（演習15分）</td><td>s2-7-01</td><td><code>feat/day1</code> と <code>main</code> を4観点で比較</td></tr>
     <tr><td class="t">17:25–18:00</td><td>まとめ・質疑・アンケート</td><td>s2-8-00〜s2-9-00</td><td>終了後、API キーとワークスペースを削除</td></tr>
   </table></div>
@@ -270,7 +270,9 @@ jobs:
     <tr><td>チャットが「No models available」</td><td>右下の「サインイン」で GitHub にサインイン。エージェントを Day1 は「Copilot」に切り替える</td></tr>
     <tr><td>ボードが表示されない</td><td>［ポート］タブの 3000 の地球儀アイコン。ファイル一覧が出たらリポジトリ直下で起動し直す</td></tr>
     <tr><td><code>day1-start</code>／<code>day2-start</code> が無い</td><td>Fork 時にタグがコピーされていない。<code>git fetch -f https://github.com/y-okuda-tis/copilot-training-board.git 'refs/tags/*:refs/tags/*'</code></td></tr>
-    <tr><td>Day2 で <code>/tdd</code> が出ない・<code>CLAUDE.md</code> が無い</td><td><code>feat/day2</code> が古い <code>day2-start</code> から作られている。上のコマンドでタグを更新し、<code>feat/day2</code> を作り直して Reload Window</td></tr>
+    <tr><td>Day2 で <code>/tdd</code> が出ない・ルールを答えられない</td><td>ブランチを切り替える前に始めたチャット。<code>feat/day2</code> にいるのを確かめ、<strong>Reload Window → 新しいチャット</strong>。<code>CLAUDE.md</code> 自体が無ければ、<code>feat/day2</code> が古い <code>day2-start</code> から作られている（上のコマンドでタグを更新して作り直す）</td></tr>
+    <tr><td>Claude が <code>tests/</code> を書き換えた・<code>day1-start</code> に移ろうとする</td><td>ルールを読んでいないチャット。確認ダイアログは<strong>Skip</strong>、書き換えは <code>git checkout -- tests/</code> で戻し、上の手順でやり直す</td></tr>
+    <tr><td><code>npm test</code> で確認ダイアログが出る</td><td><code>| grep</code> などをつなげたとき。内容を読んで Allow Once でよい（読み取りだけ）。単体の <code>npm test</code> は確認なしで動く</td></tr>
     <tr><td>キー確認が <code>missing</code></td><td>Secrets の対象リポジトリが選ばれていない。直したら Codespace を停止して開き直す</td></tr>
     <tr><td>Claude が 429 エラー</td><td>レート制限。少し待つ。続くなら講師の画面で進める</td></tr>
     <tr><td>Status checks に CI が出ない</td><td>一度 PR で CI を動かしてから Ruleset を設定する</td></tr>
@@ -284,8 +286,9 @@ jobs:
   <h2>API キーの運用（Day2）</h2>
   <ul>
     <li>置き場所は <strong>Codespaces の Secrets（<code>ANTHROPIC_API_KEY</code>）だけ</strong>。チャット・ファイル・画面共有に出さない</li>
-    <li>予算の目安：Day2 のみで約 10〜25 ドル（Sonnet 5.5）。ワークスペースの上限は 40 ドル程度</li>
-    <li>研修中に Console の利用状況を確認（目安 15:30・16:30）。増えすぎなら「作業ごとに新しいチャット」を徹底</li>
+    <li>実測：Step 6 を Sonnet 5.5 で通して <strong>約0.3ドル・約17分</strong>（キャッシュが入力の約9割）。Day2 全体でも1人数ドルの見込み。上限は 10〜20 ドルで足りる</li>
+    <li>Console を見られない場合の目安の測り方：Codespace で会話の記録（<code>~/.claude/projects/</code> の JSONL）のトークン数を集計する。正確な金額はキーの管理者に確認してもらう</li>
+    <li>増えすぎが心配なら「作業ごとに新しいチャット」を徹底</li>
     <li>終了後：キーとワークスペースを削除。受講生には Codespace の停止・削除を案内</li>
   </ul>
 </section>
@@ -298,11 +301,12 @@ jobs:
     <tr><td>ブランチ作成・<code>npm test</code>（4／21 passed）・ボード表示</td><td class="ok">確認済み</td></tr>
     <tr><td>ブラウザ版 Codespaces＋Copilot Free で BYOK</td><td class="ng">使えない（Day1 は Copilot Fusion）</td></tr>
     <tr><td>Claude エージェントが <code>/tdd</code> を読み、引数が渡る</td><td class="ok">確認済み</td></tr>
-    <tr><td><code>.claude/settings.json</code> の許可（<code>npm test</code> が確認なしで動くか）</td><td>未確認</td></tr>
+    <tr><td>Reload Window ＋新しいチャットで <code>CLAUDE.md</code> のルールが効く</td><td class="ok">確認済み（それ以前のチャットでは効かない）</td></tr>
+    <tr><td>Step 6 の通し（Tasks.md 作成 → <code>/tdd</code> ×3 → 21 passed）</td><td class="ok">確認済み：約17分・約0.3ドル</td></tr>
+    <tr><td><code>.claude/settings.json</code> の許可（<code>npm test</code> が確認なしで動くか）</td><td class="ok">確認済み（単体のときだけ。つなげると確認が出る）</td></tr>
     <tr><td>別アカウントで Fork したとき、タグと <code>solution</code> がコピーされるか</td><td>未確認</td></tr>
     <tr><td>Copilot Free のチャット回数の上限（Copilot Fusion が対象か）</td><td>未確認</td></tr>
     <tr><td>無効化済みのキーで Push Protection が反応するか</td><td>未確認</td></tr>
-    <tr><td>Step 6 を Sonnet で通したときの時間と費用</td><td>未確認</td></tr>
   </table></div>
 </section>
 
