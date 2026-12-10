@@ -21,12 +21,16 @@ import course
 SLIDES = course.ROOT
 C = course.load()
 MODES = {'handout': '受講者用', 'notes': '講師用'}
+# Chrome を先に探す。Edge は、起動中の Edge があるとヘッドレス印刷を頼んでもすぐ終了し、
+# PDF を後から非同期に書くことがある（2026-12 に確認）。その間にこのスクリプトがサーバーを止めるため、
+# PDF ができない、または古い PDF が残ったままになる。Chrome が無いときだけ Edge を使う。
 CANDIDATES = [
+    r'C:\Program Files\Google\Chrome\Application\chrome.exe',
+    r'C:\Program Files (x86)\Google\Chrome\Application\chrome.exe',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
     r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe',
     r'C:\Program Files\Microsoft\Edge\Application\msedge.exe',
-    r'C:\Program Files\Google\Chrome\Application\chrome.exe',
     '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
 ]
 
 
@@ -34,7 +38,7 @@ def find_browser():
     for p in CANDIDATES:
         if os.path.exists(p):
             return p
-    for name in ('msedge', 'microsoft-edge', 'google-chrome', 'chromium', 'chrome'):
+    for name in ('google-chrome', 'chromium', 'chrome', 'msedge', 'microsoft-edge'):
         p = shutil.which(name)
         if p:
             return p
@@ -60,6 +64,7 @@ def main():
                 raise SystemExit(f"{d['id']}/index.html がありません。先に build.py を実行してください")
             for m in modes:
                 pdf = out / f"{d['title']}_{MODES[m]}.pdf"
+                pdf.unlink(missing_ok=True)  # 書き出せなかったとき、古い PDF を新しいものと取り違えないように消しておく
                 subprocess.run([browser, '--headless=new', '--no-pdf-header-footer', '--virtual-time-budget=20000',
                                 '--run-all-compositor-stages-before-draw', f'--user-data-dir={profile}',
                                 f'--print-to-pdf={pdf}', f"http://127.0.0.1:{port}/{d['id']}/?{m}"],
