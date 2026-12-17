@@ -11,11 +11,11 @@
     <li>PRD → AC → テスト → Tasks → 実装（TDD）の順に開発できる</li>
     <li>バイブコーディングとの違いを、自分の成果物で説明できる</li>
   </ul>
-  <p class="meta">2026年12月17日　｜　環境：GitHub Codespaces ＋ Claude エージェント（Claude API キー）</p>
+  <p class="meta">2026年12月17日　｜　環境：GitHub Codespaces ＋ GitHub Copilot</p>
   <aside class="notes">
     【時間】1分。
     【話すこと】目的の3行を読み上げる。
-    【操作】朝のうちに API キーを渡し、Codespaces の Secrets に ANTHROPIC_API_KEY として登録してもらう（docs/day2-claude-setup.md）。
+    【補足】Claude エージェントで進める場合の手順は、最後の「補足」にまとめてある。
   </aside>
 </section>
 
@@ -65,46 +65,41 @@
   </aside>
 </section>
 
-<section class="exercise-card" id="s2-1-03" data-kind="exercise" data-toc="演習：Claudeに切り替える">
-  <div class="ex-head"><h2>準備②　チャットを Claude エージェントに切り替える</h2><span class="min">8分</span><span class="timer" data-min="8"></span></div>
+<section class="exercise-card" id="s2-1-03" data-kind="exercise" data-toc="演習：ハーネスを確かめる">
+  <div class="ex-head"><h2>準備②　Day2 のハーネスが効いているか確かめる</h2><span class="min">8分</span><span class="timer" data-min="8"></span></div>
   <div class="ex-grid">
     <ol>
-      <li>キーが届いているか確かめる：<code>test -n "$ANTHROPIC_API_KEY" &amp;&amp; echo set</code></li>
-      <li><code>feat/day2</code> にいることを確かめ、<code>F1</code> →「Developer: Reload Window」</li>
-      <li>チャットの <strong>＋（新しいチャット）</strong>で、エージェントを <strong>Claude</strong>、モデルを <strong>Sonnet</strong> にする</li>
-      <li>「CLAUDE.md のルールを3つ挙げて」と聞く</li>
+      <li><code>feat/day2</code> にいることを確かめる</li>
+      <li>チャットの <strong>＋（新しいチャット）</strong>で始める（エージェントは <strong>Copilot</strong>）</li>
+      <li>「このリポジトリのルールを3つ挙げて」と聞く</li>
       <li>入力欄に <code>/</code> と打ち、一覧に <code>tdd</code> が出ることを確かめる</li>
     </ol>
     <div class="ex-side">
-      <div class="box"><h3>手順書</h3><code>docs/day2-claude-setup.md</code></div>
-      <div class="box"><h3>キーの置き場所</h3>Codespaces の Secrets だけ</div>
-      <div class="box ng"><h3>ルールを答えられない</h3>手順2〜3をやり直す</div>
+      <div class="box"><h3>ルールの置き場所</h3><code>.github/copilot-instructions.md</code></div>
+      <div class="box"><h3>定型の依頼</h3><code>.github/prompts/tdd.prompt.md</code></div>
+      <div class="box ng"><h3>ルールを答えられない</h3>ブランチを確かめ、新しいチャットでやり直す</div>
     </div>
   </div>
-  <div class="goal">ゴール：CLAUDE.md のルールを答え、/tdd が一覧に出る</div>
+  <div class="goal">ゴール：ルールを答え、/tdd が一覧に出る</div>
   <aside class="notes">
     【時間】8分。
-    【話すこと】Claude のチャットは、始めた時点のファイルしか読まない。CLAUDE.md と .claude/ は day2-start にしかないので、ブランチを切り替えてから再読み込みし、新しいチャットで始める。
-    【話すこと】キーはチャットに貼らない。Secrets に入れると、Codespace の中で環境変数として読まれる。これは Step 3 の Secrets の話の実例になる。
-    【失敗時】キー確認が missing → Secrets の対象リポジトリの指定漏れが多い。直したら Codespace を停止して開き直す。
-    【失敗時】ルールを読まずに始めたチャットは、tests/ を書き換えたり、README を見て day1-start に移ろうとしたりした（2026-12-10 の通し確認で実際に起きた）。確認ダイアログは Skip、書き換えは <code>git checkout -- tests/</code> で戻す。
-    【確認済み】Reload Window と新しいチャットの後は、CLAUDE.md・/tdd・.claude/settings.json が読まれた（2026-12-10）。
+    【話すこと】Day1 は自分でルールを書いた。Day2 は講師版のルールと、TDD の手順を書いたプロンプトファイルが入っている。
+    【失敗時】ルールを答えられない → main のままチャットを始めていることが多い。feat/day2 に切り替えて新しいチャットで聞き直す。
   </aside>
 </section>
 
-<section id="s2-1-04" data-kind="lecture" data-toc="CopilotとClaudeの違い">
-  <h2>ツールが変わっても、ハーネスの考え方は同じ</h2>
+<section id="s2-1-04" data-kind="lecture" data-toc="Day1とDay2のハーネス">
+  <h2>Day2 はハーネスと仕様がそろった状態から始める</h2>
   <table>
-    <tr><th>役目</th><th>Day1（Copilot）</th><th>Day2（Claude）</th></tr>
-    <tr><td>いつも効くルール</td><td><code>.github/copilot-instructions.md</code></td><td><code>CLAUDE.md</code></td></tr>
-    <tr><td>定型の依頼</td><td><code>.github/prompts/*.prompt.md</code></td><td><code>.claude/commands/*.md</code></td></tr>
-    <tr><td>許可するコマンド</td><td>VS Code の設定</td><td><code>.claude/settings.json</code></td></tr>
-    <tr><td>料金</td><td>Copilot の契約</td><td>API キーの従量課金</td></tr>
+    <tr><th>役目</th><th>Day1（feat/day1）</th><th>Day2（day2-start）</th></tr>
+    <tr><td>いつも効くルール</td><td>自分で書いた <code>copilot-instructions.md</code></td><td>講師版の <code>copilot-instructions.md</code></td></tr>
+    <tr><td>定型の依頼</td><td>なし</td><td><code>.github/prompts/tdd.prompt.md</code>（<code>/tdd</code>）</td></tr>
+    <tr><td>仕様</td><td>なし（口頭の依頼だけ）</td><td><code>PRD.md</code>・<code>AC.md</code>・<code>testing-conventions.md</code></td></tr>
   </table>
-  <p class="small">両方に同じルールを書いてある。中身をそろえて保つのもハーネスの手入れのうち。</p>
+  <p class="small">ほかのエージェント（Claude など）でも考え方は同じ。対応表は最後の「補足」に。</p>
   <aside class="notes">
     【時間】3分。
-    【回収】Day1 の Step 1 で書いた copilot-instructions.md と、day2-start の CLAUDE.md を見比べる。
-    【話すこと】共通の内容は AGENTS.md に置き、各ツールのファイルから参照する形もある（CLAUDE.md の @AGENTS.md）。
+    【回収】Day1 の Step 1 で書いた copilot-instructions.md と、day2-start の講師版を見比べる。
+    【話すこと】共通の内容は AGENTS.md に置き、各ツールのファイルから参照する形もある。
   </aside>
 </section>
