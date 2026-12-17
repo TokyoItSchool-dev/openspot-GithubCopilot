@@ -95,6 +95,7 @@ a { color: var(--primary); }
     <a href="#before">前日まで</a>
     <a href="#day1">Day1</a>
     <a href="#day2">Day2</a>
+    <a href="#early">早く終わったら</a>
     <a href="#commands">受講生のコマンド</a>
     <a href="#answers">答え</a>
     <a href="#trouble">トラブル対応</a>
@@ -180,6 +181,40 @@ a { color: var(--primary); }
     <tr><td class="t">17:10–17:25</td><td><strong>Step 7</strong> Day1 と比べる（演習15分）</td><td>s2-7-01</td><td><code>feat/day1</code> と <code>main</code> を4観点で比較</td></tr>
     <tr><td class="t">17:25–18:00</td><td>まとめ・質疑・アンケート</td><td>s2-8-00〜s2-9-00</td><td>終了後、API キーとワークスペースを削除</td></tr>
   </table></div>
+</section>
+
+<section id="early">
+  <h2>Day2 が早く終わったら</h2>
+  <p class="small">リハーサルでは Step 6 を AI が約17分で終えた。受講生1名なので早く進みやすい。<strong>まとめ（17:25〜）とアンケートは削らず</strong>、余った分だけ使う。</p>
+  <div class="table-wrap"><table>
+    <tr><th>余った時間</th><th>やること</th><th>ねらい</th></tr>
+    <tr><td class="t">〜10分</td><td><strong>A.</strong> AI が勝手に決めた仕様を人間が判断する</td><td>仕様を決めるのは人間</td></tr>
+    <tr><td class="t">15〜20分</td><td><strong>B.</strong> Day1 の実装に今日のテストを流す</td><td>2日間の違いを数字で比べる</td></tr>
+    <tr><td class="t">15〜20分</td><td><strong>C.</strong> 自分でハーネスを1つ作る</td><td>現場に持ち帰れる形にする</td></tr>
+    <tr><td class="t">40分以上</td><td><strong>D.</strong> 新しい機能で仕様駆動をもう1周</td><td>一人で最後まで回せるか</td></tr>
+  </table></div>
+  <div class="grid">
+    <div>
+      <h3>A. AI が決めた仕様を判断する（Step 6 のあと）</h3>
+      <p>AI が <code>Tasks.md</code> に AC にない「チェックの優先順位」を書いていたら、「AC に書いてあったか？」「採用するなら <code>AC.md</code> と <code>Tasks.md</code> のどちらに書くべきか？」を考えさせる。</p>
+      <h3>B. Day1 の実装に今日のテストを流す（Step 7 を深める）</h3>
+      <p>ターミナルだけで行う（Claude は使わない）。失敗した件数を見て、「仕様がないと、メッセージの文言や境界値がそろわない」ことを確かめる。</p>
+      <div class="cmd"><code>git switch feat/day1</code><button>コピー</button></div>
+      <div class="cmd"><code>git show main:tests/ac.test.js &gt; tests/ac.test.js</code><button>コピー</button></div>
+      <div class="cmd"><code>npm test</code><button>コピー</button></div>
+      <p class="small">終わったら元に戻す（<code>feat/day1</code> にはもともと無いファイル）。</p>
+      <div class="cmd"><code>rm tests/ac.test.js</code><button>コピー</button></div>
+    </div>
+    <div>
+      <h3>C. 自分でハーネスを1つ作る</h3>
+      <p>例：<code>.claude/commands/review.md</code> に「AC と実装を突き合わせ、満たしていない AC を挙げる」コマンドを書く。<strong>新しいコマンドは新しいチャットでないと読み込まれない</strong>ので、Reload Window → 新しいチャット（準備②と同じ）。</p>
+      <h3>D. 新しい機能で仕様駆動をもう1周</h3>
+      <p>最新の main から作業ブランチを作り、PRD → AC → テスト → <code>/tdd</code> → CI → マージまで回す。講師はほとんど口を出さない。</p>
+      <div class="cmd"><code>git switch main &amp;&amp; git pull &amp;&amp; git switch -c feat/fr-004</code><button>コピー</button></div>
+      <p>題材の例：<strong>「1件の予約は最長3時間まで」</strong>（今の入力チェックに足すだけなので短時間で回せる）。</p>
+      <p class="small">Claude の追加費用は1周で数十セント程度。予算の上限（10〜20ドル）は気にしなくてよい。</p>
+    </div>
+  </div>
 </section>
 
 <section id="commands">
