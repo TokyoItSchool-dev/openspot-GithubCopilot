@@ -6,7 +6,7 @@
   "logoAlt": "東京ITスクール",
   "decks": [
     { "id": "day1", "title": "GitHub Copilot 実践研修 Day1", "label": "Day1：Copilotを知り、バイブコーディングで解く", "desc": "チャットの使い方・注意点・ハーネス・演習 Step 0〜2" },
-    { "id": "day2", "title": "GitHub Copilot 実践研修 Day2", "label": "Day2：GitHubを整え、仕様駆動で解き直す", "desc": "Claude エージェント・Ruleset・Actions・Secrets・PRD→AC→テスト→Tasks→TDD・演習 Step 3〜7" }
+    { "id": "day2", "title": "GitHub Copilot 実践研修 Day2", "label": "Day2：GitHubを整え、仕様駆動で解き直す", "desc": "Ruleset・Actions・Secrets・PRD→AC→テスト→Tasks→TDD・演習 Step 3〜7・補足（Claude エージェント）" }
   ],
   "status": {
     "phases": [["intro", "導入"], ["copilot", "Copilotを知る"], ["harness", "注意点とハーネス"], ["vibe", "バイブコーディング"], ["spec", "仕様駆動"], ["wrap", "振り返り"]],

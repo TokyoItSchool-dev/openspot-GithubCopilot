@@ -1,0 +1,63 @@
+<!-- 補足：Claude エージェントで進める場合（本編では使わない） -->
+<section class="divider" id="s2-A-00" data-session="補足" data-title="Claude エージェント" data-phase="wrap" data-toc="扉：補足 Claude エージェント">
+  <div class="no">補足</div>
+  <h1>Claude エージェントで進める場合</h1>
+  <p class="aim">課題リポジトリには、Claude 用のハーネスも入っている。同じ演習を Claude で進めるときの手順と違い。</p>
+  <aside class="notes">
+    【時間】本編では扱わない。質問が出たとき・時間が余ったときに使う。
+    【話すこと】本研修は2日間とも Copilot で進めた。Claude 用のファイル（CLAUDE.md・.claude/）は day2-start に入っている。
+  </aside>
+</section>
+
+<section id="s2-A-01" data-kind="lecture" data-toc="補足：CopilotとClaudeの対応">
+  <h2>ツールが変わっても、ハーネスの考え方は同じ</h2>
+  <table>
+    <tr><th>役目</th><th>Copilot</th><th>Claude エージェント</th></tr>
+    <tr><td>いつも効くルール</td><td><code>.github/copilot-instructions.md</code></td><td><code>CLAUDE.md</code></td></tr>
+    <tr><td>定型の依頼</td><td><code>.github/prompts/*.prompt.md</code></td><td><code>.claude/commands/*.md</code></td></tr>
+    <tr><td>許可するコマンド</td><td>VS Code の設定</td><td><code>.claude/settings.json</code></td></tr>
+    <tr><td>料金</td><td>Copilot の契約</td><td>API キーの従量課金</td></tr>
+  </table>
+  <p class="small">両方に同じルールを書いてある。中身をそろえて保つのもハーネスの手入れのうち。</p>
+  <aside class="notes">
+    【話すこと】共通の内容は AGENTS.md に置き、各ツールのファイルから参照する形もある（CLAUDE.md の @AGENTS.md）。
+  </aside>
+</section>
+
+<section id="s2-A-02" data-kind="lecture" data-toc="補足：Claudeに切り替える">
+  <h2>Claude エージェントに切り替える手順</h2>
+  <ol>
+    <li>API キーを Codespaces の Secrets に <code>ANTHROPIC_API_KEY</code> として登録する（対象は自分の Fork）</li>
+    <li>キーが届いているか確かめる：<code>test -n "$ANTHROPIC_API_KEY" &amp;&amp; echo set</code></li>
+    <li><code>feat/day2</code> にいることを確かめ、<code>F1</code> →「Developer: Reload Window」</li>
+    <li>チャットの <strong>＋（新しいチャット）</strong>で、エージェントを <strong>Claude</strong>、モデルを <strong>Sonnet</strong> にする</li>
+    <li>「CLAUDE.md のルールを3つ挙げて」と聞き、<code>/</code> で <code>tdd</code> が出ることを確かめる</li>
+  </ol>
+  <p class="small">手順書：課題リポジトリの <code>docs/day2-claude-setup.md</code>（day2-start 以降）。キーはチャットに貼らない。</p>
+  <aside class="notes">
+    【話すこと】Claude のチャットは、始めた時点のファイルしか読まない。CLAUDE.md と .claude/ は day2-start にしかないので、ブランチを切り替えてから再読み込みし、新しいチャットで始める。
+    【失敗時】キー確認が missing → Secrets の対象リポジトリの指定漏れが多い。直したら Codespace を停止して開き直す。
+    【失敗時】ルールを読まずに始めたチャットは、tests/ を書き換えたり、README を見て day1-start に移ろうとしたりした（2026-12-10 の通し確認で実際に起きた）。
+    【確認済み】ブラウザ版 Codespaces＋Copilot Free では、Copilot のモデル一覧に自分の API キーのモデル（BYOK）は追加できない（2026-12-09）。Claude を使うときは Claude エージェントを選ぶ。
+    【確認済み】Reload Window と新しいチャットの後は、CLAUDE.md・/tdd・.claude/settings.json が読まれた（2026-12-10）。
+  </aside>
+</section>
+
+<section id="s2-A-03" data-kind="lecture" data-toc="補足：Claudeのカスタムコマンド">
+  <h2>Claude では TDD の手順を <code>.claude/commands/</code> に置く</h2>
+  <div class="code-title">.claude/commands/tdd.md（抜粋）</div>
+<pre><code class="language-markdown">
+Tasks.md の $ARGUMENTS を TDD で実装する。
+1. Tasks.md に説明・関連AC・詳細があるか確かめる。無ければ実装せずに不足を伝える
+2. npm test を実行し、関連テストが落ちる（RED）ことを確かめる
+3. Task の詳細に沿って実装する
+4. npm test を実行し、すべて通る（GREEN）ことを確かめる
+npm test は単体で実行する（ほかのコマンドとつなげない）
+禁止：tests/ の変更。必要なら理由を報告して止まる
+</code></pre>
+  <p class="small">呼び方は Copilot と同じ <code>/tdd Task-003-1</code>。<code>$ARGUMENTS</code> に後ろの文字が入る。通し確認では、Sonnet で Tasks.md 作成から全テスト合格まで約17分・約0.3ドルだった。</p>
+  <aside class="notes">
+    【出典】課題リポジトリ day2-start:.claude/commands/tdd.md、.claude/settings.json。
+    【確認済み】Sonnet で Tasks.md 作成から 21 passed まで約17分・約0.3ドル（2026-12-10、やり直しを含む）。npm test を他のコマンドとつなげたときだけ確認ダイアログが出た。
+  </aside>
+</section>
